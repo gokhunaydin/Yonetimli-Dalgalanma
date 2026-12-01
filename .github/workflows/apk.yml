@@ -26,11 +26,18 @@ jobs:
           gradle assembleDebug --no-daemon --stacktrace
       - name: APK'yı yeniden adlandır
         run: cp app/build/outputs/apk/debug/app-debug.apk YonetimliDalgalanma.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: YonetimliDalgalanma-apk
-          path: YonetimliDalgalanma.apk
-          retention-days: 7
+      - name: APK'yı şifreleyip özel teslim dalına koy
+        run: |
+          mkdir -p /tmp/teslim
+          openssl rand -hex 32 > /tmp/k.bin
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in YonetimliDalgalanma.apk -out /tmp/teslim/apk.enc -pass file:/tmp/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey .github/keys/teslim.pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out /tmp/teslim/key.enc
+          rm /tmp/k.bin
+          cd /tmp/teslim
+          git init -q -b teslim
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Şifreli APK ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" teslim
       - name: Herkese açık sürümleri kaldır
         env:
           GH_TOKEN: ${{ github.token }}
