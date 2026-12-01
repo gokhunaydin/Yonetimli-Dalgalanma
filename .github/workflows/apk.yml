@@ -30,10 +30,11 @@ jobs:
         with:
           name: YonetimliDalgalanma-apk
           path: YonetimliDalgalanma.apk
-      - name: Sürüm yayınla
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.${{ github.run_number }}
-          name: Yönetimli Dalgalanma v1.${{ github.run_number }}
-          body: Android için kurulabilir APK. Telefona indirip açın; "bilinmeyen kaynaklar" iznini verin.
-          files: YonetimliDalgalanma.apk
+          retention-days: 7
+      - name: Herkese açık sürümleri kaldır
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for t in $(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName -q '.[].tagName'); do
+            gh release delete "$t" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          done
