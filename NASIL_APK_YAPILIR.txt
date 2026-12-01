@@ -1,0 +1,8 @@
+YÖNETİMLİ DALGALANMA - APK YAPMA
+1. Android Studio'yu kur (developer.android.com/studio, ücretsiz).
+2. Bu klasörü aç: File > Open > YonetimliDalgalanma.
+3. Gradle senkronizasyonu bitene kadar bekle (ilk seferde birkaç dakika).
+4. Build > Build APK(s).
+5. Sağ altta çıkan "locate" bağlantısına tıkla: app-debug.apk dosyası hazır.
+6. Bu dosyayı telefona at ve yükle (ayarlardan "bilinmeyen kaynaklar" iznini ver).
+Oyunu güncellemek için yalnızca app/src/main/assets/index.html dosyasını değiştirmen yeterli.
