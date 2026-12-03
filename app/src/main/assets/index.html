@@ -150,6 +150,30 @@ details.g ul{padding-left:20px}
 .bill.fake{background:#b3202f;border-color:#7a1018}
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
 .tbar{height:8px;border-radius:5px;background:var(--g2);overflow:hidden;margin:8px 0}.tbar i{display:block;height:100%;background:var(--y);transition:width .1s linear}
+.hud{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 10px 6px;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 6px}.hrow #bPause{min-height:40px;min-width:40px}
+.htitle{flex:1;display:flex;flex-direction:column;line-height:1.2;white-space:nowrap;overflow:hidden}.htitle b{overflow:hidden;text-overflow:ellipsis}
+.tag2{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+#hud .top{max-width:760px;margin:0 auto;padding:10px 12px;border-radius:16px}
+.tgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+#hud .fx{font-size:clamp(30px,9vw,44px)}#hud .chg{font-size:14px;padding:1px 6px}
+#hud .fig{height:64px;margin:0}#hud .leg{font-size:12px;gap:10px}
+#hud .bar{height:10px;margin:2px 0 6px}
+#hud .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+#hud .k3>div{background:rgba(255,255,255,.12);border-radius:10px;padding:4px 8px;display:flex;flex-direction:column}
+#hud .k3 small{font-size:12px;opacity:.85;white-space:nowrap}#hud .k3 b{font-size:18px}#hud .k3 em{font-style:normal;font-size:11px;opacity:.85}
+#hud .q{width:24px;height:24px;min-width:24px;min-height:24px;font-size:12px}
+#hud .up{color:#ffb3ba}#hud .dn{color:#9ff0c6}
+.tab{display:none}.tab.on{display:block}.tab>:first-child{margin-top:0}
+.nmini{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--y);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-weight:400;line-height:1.35}
+.nmini b{display:block;font-size:16px}
+#game .wrap{padding-bottom:150px;padding-top:10px}
+#game .dock{padding-bottom:0}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:732px;margin:8px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs button{border:0;background:none;font-size:15px;min-height:46px;position:relative;border-radius:10px}
+.tabs button[aria-current=true]{background:var(--g2);color:var(--gl)}
+.tabs i{position:absolute;top:8px;right:16%;width:9px;height:9px;border-radius:50%;background:var(--r);display:none}.tabs i.on{display:block}
+.story p{margin:0 0 10px;line-height:1.55}.story{background:var(--g2);border-radius:12px;padding:12px 14px;margin:8px 0}
 .flash{animation:f .7s}@keyframes f{0%{filter:brightness(2) saturate(3)}100%{}}
 .pulse{animation:p 1.6s infinite}@keyframes p{50%{box-shadow:0 0 0 4px #f0b44c,0 0 0 100vmax rgba(5,15,10,.45)}}
 @media(prefers-reduced-motion:reduce){.flash,.pulse,.steam,.ring,.throw,.blink{animation:none}.bar i,.fb i,.sbar i{transition:none}}
@@ -206,7 +230,7 @@ details.g ul{padding-left:20px}
       <li><b>IMF:</b> Can barı −25'in altına inince açılır. Para ve güven getirir; siyasi bedeli ağırdır.</li></ul></details>
     <details class="g"><summary>Zorluk ve kariyer</summary><ul>
       <li>Beş seviye var: En kolay, Kolay, Orta, Zor, Çok zor. En kolay ve Kolay açıktır; bir sonraki seviye, öncekinde seçime ulaşınca açılır.</li>
-      <li>Yardım seviyeden seviyeye azalır. En kolayda Nermin Hoca her ay somut öneri verir ve tek dokunuşla uygulanır; Kolayda sadece yön gösterir; Ortada yalnız tahmin kutusu ve açıklama kalır; Zorda tahmin kutusu rakam vermez; Çok zorda hiç yardım yoktur.</li>
+      <li>Yardım seviyeden seviyeye azalır. En kolayda Selahattin Hoca her ay somut öneri verir ve tek dokunuşla uygulanır; Kolayda sadece yön gösterir; Ortada yalnız tahmin kutusu ve açıklama kalır; Zorda tahmin kutusu rakam vermez; Çok zorda hiç yardım yoktur.</li>
       <li>İstersen her seviyede "Yardımcısız oyna" kutusunu işaretleyebilirsin.</li>
       <li>Her oyun kariyer puanı (XP) kazandırır. Seviye atladıkça daha güçlü PPK üyeleri açılır; 4. seviyede üçüncü koltuk gelir.</li></ul></details>
     <details class="g"><summary>Yönetim toplantısı ve makam odası</summary><ul>
@@ -223,6 +247,11 @@ details.g ul{padding-left:20px}
       <li><b>Siyasi Paraşüt:</b> Siyasi İrade'nin sabrı daha yavaş düşer, faiz indirince prestij kazanırsın. Açıklamaların etkisizdir, kur geçişkenliği kötüleşir.</li>
       <li><b>Usta İletişimci</b> (3. seviye), <b>Eski IMF Uzmanı</b> (4), <b>Nobel Adayı İktisatçı</b> (5) ve <b>Efsane Başkan Yardımcısı</b> (7) kariyerin ilerledikçe açılır.</li>
       <li>Başta iki koltuk var, 4. seviyede üçüncüsü açılır. Birini kovmak risk primini sıçratır; Paraşüt'ü kovmak ayrıca hükümeti kızdırır.</li></ul></details>
+    <details class="g"><summary>Derin devlet, yurt dışı ve teklifler</summary><ul>
+      <li><b>Derin devlet:</b> Birkaç ayda bir gölgeden bir ziyaretçi gelir ve emir verir. Uyarsan şaibe birikir. Reddedersen bir iki ay içinde sana karşı operasyon çekilir; halk desteğin ya da basınla ilişkin 60'ın üstündeyse operasyon geri teper.</li>
+      <li><b>Yurt dışı ziyaretleri:</b> Zirvelere gidersen yabancı istihbarat seninle görüşmek isteyebilir. Görüşürsen şokları önceden öğrenirsin ama bu görüşme ileride başına bela olabilir.</li>
+      <li><b>Teklifler:</b> Başka bir ülkeden merkez bankası başkanlığı ya da bir partiden siyasete girme teklifi gelebilir. Kabul edersen oyun biter ve o anki itibarına göre hikâyen yazılır.</li>
+      <li><b>Sonrası:</b> Oyun nasıl biterse bitsin, kısa bir hikâye anlatılır: cumhurbaşkanlığından cezaevine, simit fırınından Basel'e kadar.</li></ul></details>
     <details class="g"><summary>Gölge masa (kayıt dışı araçlar)</summary>
       <p>Kuralları esneten araçlar. Kısa vadede mucize gibidir; her biri <b>şaibe</b> biriktirir. Şaibe arttıkça her ay yakalanma ihtimalin büyür. Yakalanırsan kredibilite ve halk desteği çöker; şaibe 100'e ulaşırsa soruşturma komisyonu oyunu bitirir.</p><ul>
       <li><b>Para bas:</b> Hazine'ye karşılıksız avans. Herkes mutlu, enflasyon hariç.</li>
@@ -248,44 +277,27 @@ details.g ul{padding-left:20px}
 </section>
 
 <section class="scr" id="game">
-  <div class="bar0"><button id="bPause" aria-label="Menü">☰</button><h2 id="gTitle"></h2><span class="n hint" id="month"></span></div>
-  <div class="wrap">
-    <section class="office" id="office" aria-label="Makam odası"></section>
+  <div class="hud" id="hud">
+    <div class="hrow"><button id="bPause" aria-label="Menü">☰</button><div class="htitle"><b id="gTitle"></b><span class="tag2"><span id="cal"></span> · <span id="elec"></span></span></div><span class="n hint" id="month"></span></div>
     <section class="top guil" id="top">
-      <div class="row"><span class="tag" id="cal"></span><span class="tag" id="elec"></span></div>
-      <div class="row" style="margin-top:6px;align-items:flex-end"><div><div class="tag">1 dolar kaç para? <button class="q" data-kv="kur" aria-label="Kur nedir">?</button></div><div class="fx n" id="fx"></div></div><span class="chg n" id="fxc"></span></div>
-      <div style="margin-top:10px" id="hpBox"><div class="row tag"><span>Can barı: net rezerv <button class="q" data-kv="rezerv" aria-label="Net rezerv nedir">?</button></span><span class="n" id="nr"></span></div>
-        <div class="bar"><i id="nrb"></i><b id="crit"></b></div>
-        <div class="row tag" style="font-size:13px"><span>−65</span><span>kritik −40</span><span>+50</span></div></div>
-      <div class="fig"><canvas id="cv"></canvas></div>
-      <div class="leg"><span style="color:#fff">Kur</span><span style="color:#ffb3ba">Yıllık enflasyon</span></div>
+      <div class="tgrid"><div><div class="tag">1 dolar <button class="q" data-kv="kur" aria-label="Kur nedir">?</button></div><div class="fx n" id="fx"></div><span class="chg n" id="fxc"></span></div>
+        <div><div class="fig"><canvas id="cv"></canvas></div><div class="leg"><span style="color:#fff">Kur</span><span style="color:#ffb3ba">Enflasyon</span></div></div></div>
+      <div id="hpBox"><div class="row tag"><span>Can barı (net rezerv) <button class="q" data-kv="rezerv" aria-label="Net rezerv nedir">?</button></span><span class="n" id="nr"></span></div>
+        <div class="bar"><i id="nrb"></i><b id="crit"></b></div></div>
+      <div class="k3" id="k3">
+        <div><small>Faiz</small><b class="n" id="mRate"></b></div>
+        <div><small id="infLab">Enflasyon</small><b class="n" id="mInf"></b><em id="infFelt"></em></div>
+        <div><small>Reel faiz <button class="q" data-kv="reel" aria-label="Reel faiz">?</button></small><b class="n" id="mReal"></b></div>
+      </div>
     </section>
-
-    <div class="k3" id="k3">
-      <div class="m"><small>Faiz <button class="q" data-kv="faiz" aria-label="Faiz">?</button></small><div class="n" id="mRate"></div></div>
-      <div class="m"><small id="infLab">Enflasyon</small><div class="n" id="mInf"></div><em id="infFelt"></em></div>
-      <div class="m"><small>Reel faiz <button class="q" data-kv="reel" aria-label="Reel faiz">?</button></small><div class="n" id="mReal"></div></div>
-    </div>
-    <details class="more"><summary>Tüm göstergeler</summary><div class="grid">
-      <div class="m"><small>Brüt rezerv</small><div class="n" id="mGross"></div></div>
-      <div class="m"><small>Büyüme</small><div class="n" id="mG"></div></div>
-      <div class="m"><small>İşsizlik</small><div class="n" id="mU"></div></div>
-      <div class="m"><small>CDS (risk)</small><div class="n" id="mCds"></div></div>
-      <div class="m"><small>Kredibilite</small><div class="n" id="mCred"></div></div>
-      <div class="m"><small>Brent $</small><div class="n" id="mBr"></div></div>
-      <div class="m"><small>FED faizi</small><div class="n" id="mFed"></div></div>
-      <div class="m"><small>Cari denge/ay</small><div class="n" id="mCa"></div></div>
-      <div class="m"><small>Bütçe açığı</small><div class="n" id="mFis"></div></div>
-    </div></details>
-
-    <section class="card" id="carsi"><div class="row"><h2 style="margin:0">Çarşı</h2><span class="hint" id="carsiTxt"></span></div><div class="shop" id="shop" style="margin-top:8px"></div></section>
-    <section class="card news" id="news"><div class="warn" id="warn" hidden></div><div class="kind" id="nK"></div><h2 id="nT" style="margin:2px 0 4px"></h2><div id="nB"></div></section>
-    <section class="card" id="facCard"><h2>Aktörler</h2><div id="facs"></div></section>
-    <section class="card" id="kadro"><h2>PPK kadrosu</h2><div id="team"></div></section>
-
-    <section class="card adv" id="advCard" hidden><div class="who"><svg width="40" height="40" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f0b44c"/><circle cx="28" cy="22" r="9" fill="#5c3d06"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="#5c3d06"/></svg><div><b>Nermin Hoca öneriyor</b><div class="hint" id="advLvl"></div></div></div><p id="advTxt"></p><button class="big" id="advGo" style="min-height:46px;font-size:16px">Öneriyi uygula</button></section>
-    <section class="card" id="mgCard"><div class="row"><h2 style="margin:0">Mola: mini oyun</h2><span class="hint" id="mgTxt"></span></div><div class="seg" id="mgBtns" style="margin-top:8px"></div></section>
-    <section class="card" id="tools">
+  </div>
+  <div class="wrap">
+    <div class="tab on" id="tabMasa">
+      <div class="warn" id="warn" hidden></div>
+      <button class="nmini" id="newsMini"></button>
+      <section class="card adv" id="advCard" hidden><div class="who"><svg width="40" height="40" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f0b44c"/><circle cx="28" cy="22" r="9" fill="#5c3d06"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="#5c3d06"/></svg><div><b>Selahattin Hoca öneriyor</b><div class="hint" id="advLvl"></div></div></div><p id="advTxt"></p><button class="big" id="advGo" style="min-height:46px;font-size:16px">Öneriyi uygula</button></section>
+      <section class="card" id="prev"><div class="row"><h2 style="margin:0">Tahmini etki</h2><span class="hint">sürpriz olmazsa</span></div><div class="pv" id="pv"></div></section>
+      <section class="card" id="tools">
       <h2>PPK masası</h2>
       <div class="tool" id="tFaiz"><div class="t"><b>Politika faizi <button class="q" data-kv="faiz" aria-label="Faiz">?</button></b><span class="hint">yıllık %</span></div>
         <div class="ctl" style="justify-content:center"><button data-r="-5">−5</button><button data-r="-1">−1</button><span class="val n" id="vRate"></span><button data-r="1">+1</button><button data-r="5">+5</button></div></div>
@@ -306,21 +318,43 @@ details.g ul{padding-left:20px}
       <div class="tool" id="imfBox" hidden><div class="t"><b>IMF'ye başvur <button class="q" data-kv="imf" aria-label="IMF">?</button></b><span class="hint">tek seferlik</span></div>
         <div class="seg"><button class="tg" id="tImf" aria-pressed="false">Başvuru yap</button></div><div class="hint">+30 mlr $, risk primi düşer. Siyasi irade ve halk ağır tepki verir; döviz satışı yasaklanır.</div></div>
     </section>
-
-    <section class="card shadow" id="golge">
+      <section class="card shadow" id="golge">
       <div class="row"><h2 style="margin:0">Gölge masa</h2><span class="n" id="saibeTxt"></span></div>
       <div class="hint">Kayıt dışı araçlar. Kısa vadede işe yarar, şaibe biriktirir.</div>
       <div class="sbar"><i id="saibeBar"></i></div>
       <div class="ill" id="ill"></div>
     </section>
-
-    <section class="card" id="prev"><div class="row"><h2 style="margin:0">Tahmini etki</h2><span class="hint">sürpriz olmazsa</span></div><div class="pv" id="pv"></div></section>
-
-    <section class="paper" id="paper" hidden><div class="mast"><span>MAHALLE EKONOMİ GAZETESİ</span><span class="n" id="pDate"></span></div><div class="hl" id="pHl"></div><div class="sub hint" id="pSub"></div></section>
-    <section class="card rep" id="rep" hidden><h2>Ne oldu, neden?</h2><div class="why" id="why"></div><details class="more"><summary>Ay sonu rakamları</summary><ul id="repL"></ul></details></section>
-    <p class="hint">Kurgusal ülke ve olaylar; katsayılar oyun dengesi için basitleştirildi.</p>
+    </div>
+    <div class="tab" id="tabGundem">
+      <section class="card news" id="news"><div class="kind" id="nK"></div><h2 id="nT" style="margin:2px 0 4px"></h2><div id="nB"></div></section>
+      <section class="paper" id="paper" hidden><div class="mast"><span>MAHALLE EKONOMİ GAZETESİ</span><span class="n" id="pDate"></span></div><div class="hl" id="pHl"></div><div class="sub hint" id="pSub"></div></section>
+      <section class="card rep" id="rep" hidden><h2>Ne oldu, neden?</h2><div class="why" id="why"></div><details class="more"><summary>Ay sonu rakamları</summary><ul id="repL"></ul></details></section>
+      <button class="big" id="toMasa" style="margin-top:12px">Masaya dön</button>
+    </div>
+    <div class="tab" id="tabEko">
+      <section class="card" id="carsi"><div class="row"><h2 style="margin:0">Çarşı</h2><span class="hint" id="carsiTxt"></span></div><div class="shop" id="shop" style="margin-top:8px"></div></section>
+      <section class="card" id="facCard"><h2>Aktörler</h2><div id="facs"></div></section>
+      <details class="more" open><summary>Tüm göstergeler</summary><div class="grid">
+      <div class="m"><small>Brüt rezerv</small><div class="n" id="mGross"></div></div>
+      <div class="m"><small>Büyüme</small><div class="n" id="mG"></div></div>
+      <div class="m"><small>İşsizlik</small><div class="n" id="mU"></div></div>
+      <div class="m"><small>CDS (risk)</small><div class="n" id="mCds"></div></div>
+      <div class="m"><small>Kredibilite</small><div class="n" id="mCred"></div></div>
+      <div class="m"><small>Brent $</small><div class="n" id="mBr"></div></div>
+      <div class="m"><small>FED faizi</small><div class="n" id="mFed"></div></div>
+      <div class="m"><small>Cari denge/ay</small><div class="n" id="mCa"></div></div>
+      <div class="m"><small>Bütçe açığı</small><div class="n" id="mFis"></div></div>
+    </div></details>
+      <p class="hint">Kurgusal ülke, kişi ve olaylar; katsayılar oyun dengesi için basitleştirildi.</p>
+    </div>
+    <div class="tab" id="tabOfis">
+      <section class="office" id="office" aria-label="Makam odası"></section>
+      <section class="card" id="kadro"><h2>PPK kadrosu</h2><div id="team"></div></section>
+      <section class="card" id="mgCard"><div class="row"><h2 style="margin:0">Mola: mini oyun</h2><span class="hint" id="mgTxt"></span></div><div class="seg" id="mgBtns" style="margin-top:8px"></div></section>
+    </div>
   </div>
-  <div class="dock"><button class="big" id="go">Kararı imzala</button></div>
+  <div class="dock"><button class="big" id="go">Kararı imzala</button>
+    <nav class="tabs" aria-label="Bölümler"><button data-tab="Masa" aria-current="true">Masa</button><button data-tab="Gundem">Gündem<i id="dotG"></i></button><button data-tab="Eko">Ekonomi</button><button data-tab="Ofis">Ofis</button></nav></div>
 </section>
 
 <div class="ov" id="dil"><div class="card"><div class="who"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--g2)"/><circle cx="28" cy="22" r="9" fill="var(--g)"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="var(--g)"/></svg><div><div class="hint" id="dWho"></div><h2 id="dT" style="margin:0"></h2></div></div>
@@ -328,8 +362,8 @@ details.g ul{padding-left:20px}
 <div class="ov" id="kvO"><div class="card kv"><span class="kvb" id="kvBadge">Yeni kavram</span><h1 id="kvT"></h1><p id="kvNe"></p><h3>Oyunda ne olur?</h3><p id="kvOy"></p><h3>Akılda kalsın</h3><p id="kvBz"></p><button class="big" id="kvOk" style="margin-top:14px">Anladım</button></div></div>
 <div class="ov" id="pause"><div class="card"><h1>Duraklatıldı</h1><p class="hint">Oyun her ay sonunda otomatik kaydedilir.</p>
   <div class="ch"><button id="pRes">Oyuna dön</button><button id="pKav">Kavramlar</button><button id="pGuide">Rehber</button><button id="pMenu">Ana menü</button><button id="pNew">Baştan başla</button></div></div></div>
-<div class="ov" id="end"><div class="card"><div class="hint" id="eRank"></div><h1 id="eT"></h1><p id="eB"></p><ul id="eL"></ul><div class="ch"><button class="big" id="eAgain">Yeniden oyna</button><button id="eMenu">Ana menü</button></div></div></div>
-<div class="coach" id="coach"><div class="card"><div class="who"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f0b44c"/><circle cx="28" cy="22" r="9" fill="#5c3d06"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="#5c3d06"/><rect x="19" y="18" width="18" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><div class="hint">Danışmanın Nermin Hoca</div><b id="cStep" class="n hint"></b></div></div>
+<div class="ov" id="end"><div class="card"><div class="hint" id="eRank"></div><h1 id="eT"></h1><p id="eB"></p><h3>Sonrası ne oldu?</h3><div class="story" id="eStory"></div><details class="more"><summary>Karne</summary><ul id="eL"></ul></details><div class="ch"><button class="big" id="eAgain">Yeniden oyna</button><button id="eMenu">Ana menü</button></div></div></div>
+<div class="coach" id="coach"><div class="card"><div class="who"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f0b44c"/><circle cx="28" cy="22" r="9" fill="#5c3d06"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="#5c3d06"/><rect x="19" y="18" width="18" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><div class="hint">Danışmanın Selahattin Hoca</div><b id="cStep" class="n hint"></b></div></div>
   <p id="cTxt" style="margin:4px 0 10px"></p><div class="row"><button id="cSkip">Öğreticiyi kapat</button><button id="cNext" style="background:var(--g);color:#fff;border:0;flex:1">İleri</button></div></div></div>
 <div class="ov" id="meet"><div class="card"><div class="hint" id="mtSub"></div><h1>Yönetim toplantısı</h1><p id="mtTxt"></p><h3>Gündem maddesini seç</h3><div class="ch" id="mtCh"></div>
   <div class="row" style="margin-top:12px"><button id="mtRoom" style="flex:1">Makam odasını düzenle</button></div></div></div>
@@ -340,15 +374,15 @@ details.g ul{padding-left:20px}
 
 <script id="engine">
 const PS={
- anadolu:{name:'Anadolu Cumhuriyeti',diff:'Orta',desc:'%70 ithal girdi, %45 dolarizasyon. Orta boy rezerv, taze enflasyon hafızası.',imp:70,dol:45,debt:1,nr:12,inf:46,rate:40,fx:34,tour:1,cds:320,pol:65,halk:55},
- kumsal:{name:'Kumsal Adası',diff:'Kolay',desc:'Turizm cenneti. Yazın döviz yağar, kışın cari açık kemirir. Rezerv rahat.',imp:55,dol:30,debt:.8,nr:25,inf:30,rate:32,fx:18,tour:2.2,cds:260,pol:80,halk:68},
- bozkir:{name:'Bozkır Cumhuriyeti',diff:'Zor',desc:'%80 ithal girdi, %60 dolarizasyon, can barı zaten eksi. Enflasyon %68.',imp:80,dol:60,debt:1.5,nr:-5,inf:68,rate:45,fx:52,tour:.5,cds:450,pol:75,halk:52}};
+ anadolu:{name:'Toroslar Cumhuriyeti',diff:'Orta',desc:'%70 ithal girdi, %45 dolarizasyon. Orta boy rezerv, taze enflasyon hafızası.',imp:70,dol:45,debt:1,nr:12,inf:46,rate:40,fx:34,tour:1,cds:320,pol:65,halk:55},
+ kumsal:{name:'Lacivert Adalar Cumhuriyeti',diff:'Kolay',desc:'Turizm cenneti. Yazın döviz yağar, kışın cari açık kemirir. Rezerv rahat.',imp:55,dol:30,debt:.8,nr:25,inf:30,rate:32,fx:18,tour:2.2,cds:260,pol:80,halk:68},
+ bozkir:{name:'Demirkapı Cumhuriyeti',diff:'Zor',desc:'%80 ithal girdi, %60 dolarizasyon, can barı zaten eksi. Enflasyon %68.',imp:80,dol:60,debt:1.5,nr:-5,inf:68,rate:45,fx:52,tour:.5,cds:450,pol:75,halk:52}};
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const MAXM=24,CRIT=-40,ALPHA=0.6,SWAP0=58;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 let rnd=Math.random;
 const DIF={
- enkolay:{n:'En kolay',help:4,nr:15,pol:15,halk:15,ev:.4,mag:.6,decay:.5,catch:.7,desc:'Nermin Hoca her ay ne yapacağını söyler, tek dokunuşla uygularsın. Şoklar seyrek ve hafif.'},
+ enkolay:{n:'En kolay',help:4,nr:15,pol:15,halk:15,ev:.4,mag:.6,decay:.5,catch:.7,desc:'Selahattin Hoca her ay ne yapacağını söyler, tek dokunuşla uygularsın. Şoklar seyrek ve hafif.'},
  kolay:{n:'Kolay',help:3,nr:8,pol:8,halk:8,ev:.55,mag:.8,decay:.75,catch:.85,desc:'Danışman yön gösterir; rakamı sen seçersin. Tahmin kutusu ve açıklamalar açık.'},
  orta:{n:'Orta',help:2,nr:0,pol:0,halk:0,ev:.65,mag:1,decay:1,catch:1,desc:'Danışman yok. Sadece tahmin kutusu ve ay sonu açıklaması.'},
  zor:{n:'Zor',help:1,nr:-5,pol:-5,halk:-5,ev:.75,mag:1.15,decay:1.15,catch:1.15,desc:'Tahmin kutusu sadece yön söyler, rakam vermez. Şoklar sık ve sert.'},
@@ -365,7 +399,7 @@ const DECOR={
 function newGame(key,dif='orta',o={}){const p=PS[key],DF=DIF[dif],mo=((1+p.inf/100)**(1/12)-1)*100;
   return {key,m:1,cal:0,rate:p.rate,fx:p.fx,fx0:p.fx,fxCh:0,lastFx:1,mon:Array(12).fill(mo),nr:p.nr+DF.nr,swap:0,cds:p.cds,g:3.5,u:9.5,cred:50,
    pol:Math.min(100,p.pol+DF.pol),real:60,hot:50,halk:Math.min(100,p.halk+DF.halk),brent:80,fed:4.5,ca:-1.2,fiscal:0,rrr:10,kkm:false,kkmS:0,cap:false,sur:0,imf:false,stopped:false,
-   saibe:0,gap:0,usedIll:false,caught:0,rebound:0,idx:1,brent0:80,hist:[{fx:p.fx,inf:p.inf}],maxRate:p.rate,over:false,ev:null,dil:null,usedDil:[],tut:false,team:[],prestij:0,pending:[],nextEv:null,warn:null,carCut:0,carBoom:0,dif,help:o.noHelp?0:DF.help,decor:o.decor||[],riskUnit:0,mgM:0};}
+   saibe:0,gap:0,usedIll:false,caught:0,rebound:0,idx:1,brent0:80,hist:[{fx:p.fx,inf:p.inf}],maxRate:p.rate,over:false,ev:null,dil:null,usedDil:[],tut:false,team:[],prestij:0,pending:[],nextEv:null,warn:null,carCut:0,carBoom:0,dif,help:o.noHelp?0:DF.help,decor:o.decor||[],riskUnit:0,mgM:0,basin:50,ddNext:5+Math.floor(rnd()*3),op:0,opWhy:'',ddObey:0,ddRefuse:0,tripNext:4,spyInfo:0,spyMet:0,jobDone:0,polDone:0,seen:[],ending:null,forceEnd:null};}
 const annual=S=>(S.mon.reduce((a,x)=>a*(1+x/100),1)-1)*100;
 const official=S=>Math.max(0,annual(S)-S.gap);
 const expInf=S=>{const c=S.cred/100,w=(S.team||[]).includes('nobel')?.55:.45;return annual(S)*(1-w*c)+15*w*c};
@@ -466,10 +500,32 @@ const TEAM={
  parasut:{n:'Siyasi Paraşüt',lv:1,r:'İtaatkâr bürokrat · kabinenin güvendiği isim',buff:'Siyasi İrade\'nin sabrı daha yavaş düşer; faiz indirince prestij puanı kazanırsın.',deb:'Sözlü yönlendirmeni kimse ciddiye almaz; kur geçişkenliği %10 kötüleşir.',hire:S=>{S.pol+=5;S.cred-=4}},
 };
 function planNext(S){S.nextEv=pickEvent({...S,m:S.m+1,cal:(S.cal+1)%12});S.warn=null;
-  const hz=(S.team||[]).includes('hazine'),who=hz?'Eski Hazineci':S.help>=4?'Nermin Hoca':'Risk birimi';
-  if(hz||S.help>=4||S.riskUnit>=S.m+1){const n=S.nextEv;
+  const hz=(S.team||[]).includes('hazine'),who=hz?'Eski Hazineci':S.help>=4?'Selahattin Hoca':S.spyInfo>=S.m+1?'Yabancı kaynağın':'Risk birimi';
+  if(hz||S.help>=4||S.riskUnit>=S.m+1||S.spyInfo>=S.m+1){const n=S.nextEv;
     if(n&&n.k==='bad'&&((n.fxP||0)>=1.5||(n.cds||0)>=50||(n.fed||0)>0||(n.brent||0)>=8||(n.fiscal||0)>=1.5))S.warn=`${who} uyarıyor: gelecek ay "${n.t}" bekleniyor. Önlemini şimdi al.`;
     else if(S.nr<CRIT+15&&!S.stopped&&!S.imf)S.warn=`${who} uyarıyor: rezerv bu hızla erirse gelecek ay ani duruş yaşanabilir.`}}
+
+
+/* ---------- OLAY ÜRETİCİ ---------- */
+const pk=a=>a[Math.floor(rnd()*a.length)];
+const rr=(a,b)=>a+rnd()*(b-a);
+const CITIES=['İzmir','Bursa','Gaziantep','Konya','Kayseri','Denizli','Trabzon','Mersin','Samsun','Eskişehir','Antalya','Hatay','Erzurum','Van','Malatya','Tekirdağ'];
+const SECT=['tekstil','otomotiv','beyaz eşya','mobilya','tarım','inşaat','savunma sanayii','yazılım','demir-çelik','gıda','turizm','lojistik'];
+const NAT=['Atlas Federasyonu','Kuzey Birliği','Doğu Konfederasyonu','Batı İttifakı','Yükselen Güneş Krallığı','Güney Okyanus Cumhuriyeti'];
+const ITEMS=[['zeytinyağı','Kahvaltı sofralarında zeytinyağı damla damla kullanılıyor.'],['kahve','Kahvehanede fiyat tabelası "sorunuz" diye değiştirildi.'],['kırmızı et','Kasaplar vitrine "taksit yapılır" yazısı astı.'],['ayçiçek yağı','Marketlerde kişi başı iki şişe sınırı geldi.'],['kira','Ev sahipleri artık depozito olarak böbrek istiyor (şaka).'],['şeker','Bayram şekeri yerine tebrik kartı dağıtılıyor.'],['ilaç','Eczacılar stok sıkıntısından şikâyetçi.'],['süt','Çocuklu aileler fiyat artışından en çok etkilenen kesim.'],['patates','Kızartma severler yas tutuyor.'],['fındık','Karadeniz\'de üretici ve tüccar karşı karşıya.']];
+const GEN=[
+ S=>{const c=pk(CITIES),x=pk(SECT),w=pk(['grev','iflas dalgası','sipariş iptali','enerji kesintisi']);return {t:`${c}'de ${x} sektöründe ${w}`,b:`${c}'deki ${x} firmaları zor günler geçiriyor; işçiler ve işverenler gözünü sana dikti.`,k:'bad',real:-rr(4,9),g:-rr(.1,.3),halk:-rr(1,3)}},
+ S=>{const x=pk(SECT),n=Math.round(rr(15,45));return {t:`${x[0].toUpperCase()+x.slice(1)} ihracatında %${n} artış`,b:`Yeni pazarlar açıldı; ${x} ihracatçıları dövizi bozduruyor.`,k:'good',res:rr(1,3),real:rr(3,6)}},
+ S=>{const [i,j]=pk(ITEMS),n=Math.round(rr(30,90));return {kind:'pol',t:`${i[0].toUpperCase()+i.slice(1)} fiyatı %${n} arttı`,b:j,k:'bad',oil:rr(.3,.8),halk:-rr(3,6)}},
+ S=>{const c=pk(CITIES),w=pk(['sel','dolu','heyelan','fırtına','orman yangını']);return {kind:'pol',t:`${c}'de ${w} felaketi`,b:`${c} zor günler geçiriyor. Afet bölgesine kaynak aktarılıyor; dayanışma kampanyası başladı.`,k:'bad',fiscal:rr(.4,1.2),g:-rr(.05,.2),halk:rr(0,2)}},
+ S=>{const c=pk(CITIES),n=pk(NAT),m=Math.round(rr(2,6)),f=pk(['batarya fabrikası','çip tesisi','otomotiv fabrikası','veri merkezi','ilaç fabrikası']);return {t:`${n} şirketinden ${c}'ye ${m} milyar dolarlık ${f}`,b:`Doğrudan yatırım geliyor; ${c} valiliği bayram havasında.`,k:'good',res:m*.6,cds:-10,g:.15}},
+ S=>{const n=pk(NAT);return pk([{t:`${n} ile serbest ticaret anlaşması`,b:'İhracatçılar yeni pazara sevindi; gümrük kapıları hareketlendi.',k:'good',res:1.5,real:4,cds:-10},{kind:'pol',t:`${n} ile diplomatik gerginlik`,b:`${n} büyükelçisini istişareye çağırdı; yatırımcılar tedirgin.`,k:'bad',fxP:rr(.8,2),cds:rr(30,60),hot:-1}])},
+ S=>{const tg=pk(['#DolarKaçOldu','#EkmekKuyruğu','#BizimParamız','#YerliMalıYurdunMalı','#FaizSebepMi','#KiraİsyanDa']);return {kind:'pol',t:`${tg} gündemin zirvesinde`,b:'Sosyal medyada yüz binlerce paylaşım; televizyon programları konuyu tartışıyor.',k:pk(['bad','good']),halk:rr(-3,3),basin:rr(-4,4),fxP:rr(-.3,.6)}},
+ S=>{const b=pk(['Tarım','Sanayi','Ulaştırma','Enerji','Ticaret','Çevre']);return {kind:'pol',t:`${b} Bakanı istifa etti`,b:'Kabine revizyonu konuşuluyor; piyasa belirsizlikten hoşlanmaz.',k:'bad',fxP:rr(.5,1.2),cds:rr(15,35),pol:-2}},
+ S=>pk([{kind:'pol',t:'Yerli fintech girişimi milyar dolarlık şirket oldu',b:'Gençler girişimciliğe koşuyor; yabancı fonlar ilgileniyor.',k:'good',hot:2,cds:-10,halk:2},{kind:'pol',t:'Dizi ihracatında rekor',b:'Dizilerin yurt dışı satışı döviz getiriyor; set işçileri mesaide.',k:'good',res:.8,halk:2},{kind:'pol',t:'Milli voleybol takımı şampiyon',b:'Ülke sokaklarda; bu hafta kimse kura bakmadı.',k:'good',halk:6,fxP:-.4},{kind:'pol',t:'Kuyumcularda altın kuyruğu',b:'Halk birikimini altına çeviriyor; dolarizasyonun parlak kuzeni.',k:'bad',fxP:.8,halk:-1}]),
+ S=>{const c=pk(CITIES);return {kind:'pol',t:`Muhalefet ${c} mitinginde ekonomiyi hedef aldı`,b:`"Merkez Bankası bağımsız değil!" sloganları atıldı. Siyasi irade gergin.`,k:'bad',pol:-3,basin:-2,halk:-1}},
+];
+function genEvent(S){const e=GEN[Math.floor(rnd()*GEN.length)](S);return e}
 
 function pickEvent(S){
   if(S.m===3)return {t:'FED şahin, emtia yükseliyor',b:'Fon çıkışı başladı. Kurda ciddi yukarı baskı var: faizi mi artıracaksın, rezerv mi yakacaksın?',k:'bad',fed:.25,hot:-2,brent:6,fxP:2,cds:30};
@@ -477,13 +533,17 @@ function pickEvent(S){
   if(S.m>=17&&rnd()<.25)return {kind:'pol',t:'Seçim takvimi işliyor',b:'Hükümet harcamaları artırdı; mitinglerde müjdeler peş peşe.',k:'bad',pol:-5,fiscal:.6};
   if(S.rate-expInf(S)<-8&&rnd()<.5)return {t:'Mevduat sahipleri dövize koşuyor',b:'Negatif reel faiz hissedildi. Döviz bürolarında kuyruk var.',k:'bad',fxP:2.5,res:-2,halk:-3};
   const DF=DIF[S.dif||'orta'];
-  if(rnd()<DF.ev){const ok=EVENTS.filter(e=>!e.need||e.need(S));const e={...ok[Math.floor(rnd()*ok.length)]};
+  if(rnd()<DF.ev){const seen=S.seen||[];const ok=EVENTS.filter(e=>(!e.need||e.need(S))&&!seen.includes(e.t));const e=(rnd()<.5||!ok.length)?genEvent(S):{...ok[Math.floor(rnd()*ok.length)]};
     if(e.k==='bad'){['fxP','cds','oil','brent','fiscal'].forEach(k=>{if(e[k]>0)e[k]*=DF.mag});['hot','halk','pol','res','g','real','cred'].forEach(k=>{if(e[k]<0)e[k]*=DF.mag})}
     return e}
   return {t:'Sakin bir ay',b:'Piyasalar senin kararını bekliyor.',k:'good'};
 }
 function pickDil(S){
   if(S.m<2||(S.tut&&S.m<4))return null;
+  if(S.m>=S.ddNext&&rnd()<.4){S.ddNext=S.m+5+Math.floor(rnd()*3);return {id:'dd',v:Math.floor(rnd()*5),w:Math.floor(rnd()*3)}}
+  if(S.m>=S.tripNext&&rnd()<.35){S.tripNext=S.m+4+Math.floor(rnd()*3);return {id:'trip',v:Math.floor(rnd()*5)}}
+  if(S.m>=8&&S.polDone<2&&rnd()<.1){S.polDone++;return {id:'siyaset',v:Math.floor(rnd()*4),c:Math.floor(rnd()*16)}}
+  if(S.m>=6&&!S.jobDone&&S.cred>=75&&rnd()<.08){S.jobDone=1;return {id:'job',n:Math.floor(rnd()*6)}}
   if(S.cal===11&&!S.usedDil.includes('asgari'))return DILS.find(d=>d.id==='asgari');
   if(rnd()>.42)return null;
   const ok=DILS.filter(d=>!S.usedDil.includes(d.id)&&(!d.when||d.when(S)));
@@ -567,6 +627,7 @@ function step(S,D,opt={}){
   if(T.includes('parasut')){if(dR<0){S.prestij=(S.prestij||0)-dR;S.pol-=dR*.5}const dp=S.pol-pol0;if(dp<0)S.pol=pol0+dp*.8}
   S.real=S.real-dR*1.4-Math.abs(ch)*1.1+(S.g-3)-.5-(S.rrr-10)*.15-(S.cap?2:0)-S.sur*.06+(e.real||0);
   S.hot=S.hot+(real-3)*.6-(S.cds-300)/60-Math.max(0,ch-3)*1.5;
+  S.basin=(S.basin??50)+(50-(S.basin??50))*.04+(e.basin||0)+(D.guid?(ch>2?-4:2):0);
   S.halk=S.halk-(mo-2)*2.2*(T.includes('iletisim')?.8:1)-(S.u-10)*.8+(S.kkm?.5:0)-(Math.abs(ch)>4?3:0)+.8+(e.halk||0);
   // yakalanma
   if(T.includes('sikago')&&(sale>0||usedIll.length)){resigned=true;S.team=T.filter(x=>x!=='sikago');S.cred-=20;S.cds+=60;S.hot-=10;
@@ -576,15 +637,21 @@ function step(S,D,opt={}){
   let caught=false;
   if(!opt.preview&&S.saibe>0&&R()<S.saibe/220*DF.catch){caught=true;S.caught++;
     S.cred-=15;S.hot-=15;S.cds+=80;S.halk-=8;S.pol-=6;
-    log.push(`<b class="up">SKANDAL!</b> Gölge masadaki işlemler basına sızdı.${S.gap>0?' Gerçek enflasyon açıklandı.':''}`);S.gap=0;S.saibe=Math.round(S.saibe*.6)}
-  ['pol','real','hot','halk','cred'].forEach(k=>S[k]=cl(S[k],0,100));
+    S.basin=(S.basin??50)-15;log.push(`<b class="up">SKANDAL!</b> Gölge masadaki işlemler basına sızdı.${S.gap>0?' Gerçek enflasyon açıklandı.':''}`);S.gap=0;S.saibe=Math.round(S.saibe*.6)}
+  let opRes=null;
+  if(!opt.preview&&S.op&&S.m>=S.op){const prot=S.halk>=60||S.basin>=60;S.op=0;
+    if(prot){opRes='ok';S.cred+=5;S.basin+=5;log.push('<b class="dn">Operasyon geri tepti!</b> Halk ve basın arkanda durdu; karalama kampanyası tutmadı.')}
+    else{opRes='bad';S.pol-=30;S.halk-=8;S.cred-=10;S.basin-=10;log.push(`<b class="up">OPERASYON!</b> ${S.opWhy||'Hakkında ihbarlar servis edildi.'} Siyasi destek çöktü.`);
+      if(S.saibe>=40||S.spyMet)S.forceEnd=['Operasyonla tutuklandın',S.spyMet?'Yabancı istihbaratla görüşmelerin "casusluk" dosyasına çevrildi. Sabaha karşı kapın çalındı.':'Gölge masa dosyaları operasyonun malzemesi oldu. Sabaha karşı kapın çalındı.','tutuklama']}}
+  ['pol','real','hot','halk','cred','basin'].forEach(k=>S[k]=cl(S[k]??50,0,100));
   S.fxAdj=0;S.oilAdj=0;
   if(sale>0&&!shock)log.push(`Arka kapıdan ${sale} mlr $ satıldı. Kur tutuldu, can barı eridi.`);
   if(S.nr<CRIT+12&&!S.stopped&&!S.imf)log.push('<b class="up">Uyarı:</b> Can barı kritik eşiğe yaklaşıyor.');
   S.hist.push({fx:S.fx,inf});S.fxCh=ch;S.m++;S.cal=(S.cal+1)%12;
-  return {ch,mo,inf,prevInf,hot,real,shock,caught,resigned,log,sale,C,CI,dol,ill:usedIll.map(x=>x.id)};
+  return {ch,mo,inf,prevInf,hot,real,shock,caught,resigned,opRes,log,sale,C,CI,dol,ill:usedIll.map(x=>x.id)};
 }
 function verdict(S){const inf=annual(S);
+  if(S.ending)return S.ending;if(S.forceEnd)return S.forceEnd;
   if(S.saibe>=100)return ['Soruşturma komisyonu','Gölge masadaki işlemler belgelendi. Meclis soruşturması açıldı; görevden el çektirildin.'];
   if(S.pol<=0)return ['Görevden alındın','Siyasi irade sabrını yitirdi. Gece yarısı kararnamesiyle görevden alındın.'];
   if(S.halk<=0)return ['Sokaklar karıştı','Halk hayat pahalılığına isyan etti; hükümet faturayı sana kesti.'];
@@ -873,6 +940,10 @@ function mgMenu(){$('mgSub').textContent='Antrenman';$('mgT').textContent='Mini 
   $('mgBody').innerHTML=`<div class="ch">${Object.entries(MG).map(([k,n])=>`<button data-mg="${k}">${n}${prof.mg.includes(k)?' ✓':''}</button>`).join('')}<button id="mgX">Kapat</button></div>`;
   $('mgBody').querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>runMG(b.dataset.mg,false));$('mgX').onclick=()=>$('mgO').classList.remove('on')}
 
+
+function tab(n){document.querySelectorAll('#game .tab').forEach(t=>t.classList.toggle('on',t.id==='tab'+n));document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===n));if(n==='Gundem')$('dotG').classList.remove('on');scrollTo(0,0);if(S)draw()}
+document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
 /* ---------- TAHMİN ---------- */
 function previewHTML(){if(S.help<1)return;
   const c=JSON.parse(JSON.stringify(S));c.ev=S.ev;const r=step(c,D,{preview:true});
@@ -907,11 +978,12 @@ function render(){
   const pr=prices(),pr0=prices({...S,idx:1,fx:S.fx0,brent:80});
   $('shop').innerHTML=pr.map((x,i)=>{const d=(x[2]/pr0[i][2]-1)*100;return `<div class="it">${ICO[x[0]]}<small>${x[1]}</small><b class="n">${fmt(x[2],x[2]<100?1:0)}</b><small class="n ${d>0?'up':'dn'}">${d>=0?'+':''}${fmt(d,0)}% başlangıçtan</small></div>`}).join('');
   $('carsiTxt').textContent=S.mon[11]>4?'Pazarda etiketler her hafta değişiyor':S.mon[11]>2.5?'Fiyatlar yükseliyor':S.mon[11]>1?'Fiyatlar yatışıyor':'Pazarda huzur var';
-  const F=[['Siyasi irade',S.pol],['Sanayici',S.real],['Sıcak para',S.hot],['Halk',S.halk]];
+  const F=[['Siyasi irade',S.pol],['Sanayici',S.real],['Sıcak para',S.hot],['Halk',S.halk],['Basın',S.basin??50]];
   $('facs').innerHTML=F.map(([n,v])=>`<div class="fac"><span>${n}</span><div class="fb"><i style="width:${v}%;background:${v<25?'#d62839':v<45?'#e0a030':'var(--gl)'}"></i></div><span>${mood(v)} ${Math.round(v)}</span></div>`).join('');
   const lv=crisis(S),lk=lv+'|'+(S.decor||[]).join();if(lk!==lastLvl){$('office').innerHTML=officeSVG(lv)+`<div class="ocap">${OCAP[lv]}</div>`;lastLvl=lk}
   $('warn').hidden=!S.warn;$('warn').textContent=S.warn||'';teamHTML();advHTML();mgButtons();
   $('prev').hidden=S.help<1;$('why').hidden=S.help<1;
+  {const e=S.ev||{t:'',b:''};$('newsMini').innerHTML=`<span class="hint">Bu ayın olayı · ${e.kind==='pol'?'siyaset ve toplum':'ekonomi'}</span><b></b><span></span>`;$('newsMini').querySelector('b').textContent=e.t;$('newsMini').querySelector('span:last-child').textContent=e.b;$('newsMini').style.borderLeftColor=e.k==='bad'?'var(--r)':e.k==='good'?'var(--gl)':'var(--y)'}
   const e=S.ev||{t:'',b:''};$('news').className='card news '+(e.kind==='pol'?'pol':(e.k||''));$('nK').textContent=e.kind==='pol'?'Siyaset ve toplum':'Ekonomi';$('nT').textContent=e.t;$('nB').textContent=e.b;
   $('vRate').textContent='%'+fmt(D.rate);$('vSale').textContent=D.sale+' mlr $';$('sale').disabled=S.imf;
   $('saleHint').textContent=S.imf?'IMF programı: döviz satışı yasak.':D.sale?`Kuru yaklaşık %${fmt(D.sale*.6)} aşağı iter, can barından ${D.sale} mlr $ gider.`:'Kuru faiz artırmadan tutmanın yolu.';
@@ -929,6 +1001,8 @@ function render(){
 
 /* ---------- MANŞET VE AÇIKLAMA ---------- */
 function headline(r){
+  if(r.opRes==='bad')return ['BAŞKANA KARŞI OPERASYON','Sabah kuşağında Başkan\'ın dosyaları konuşuldu; Ankara kulisleri kaynıyor.'];
+  if(r.opRes==='ok')return ['OPERASYON GERİ TEPTİ','Halk ve basın Başkan\'ın arkasında durdu: "Bağımsız kurumlara dokunmayın."'];
   if(r.resigned)return ['PROFESÖRDEN SERT İSTİFA MEKTUBU','"Arka kapıdan rezerv satışına imza atmayacağım." Piyasa mektubu satırlarıyla okuyor.'];
   if(r.caught)return ['GÖLGE MASA İFŞA OLDU','Muhalefet: "Hesabını verecekler." Piyasa: satış, satış, satış.'];
   if(r.shock)return ['KUR TAVAN YAPTI: %40 SIÇRAMA','Döviz bürolarında kepenkler indi; sanayiciler kredi borçlarını hesaplıyor.'];
@@ -966,7 +1040,7 @@ function play(){if(!S||S.over||busy)return;
   const a=(v,d=1)=>`<span class="${v>0?'up':'dn'}">${v>0?'+':''}${fmt(v,d)}</span>`;
   $('why').innerHTML=whyHTML(r);
   $('repL').innerHTML=[`Kur ${a(r.ch)}% → ${fmt(S.fx,2)}`,`Aylık enflasyon %${fmt(r.mo)}, yıllık %${fmt(r.inf)}`,`Can barı ${fmt(S.nr)} mlr $ · sıcak para ${r.hot>=0?'+':''}${fmt(r.hot)} mlr $`,`Reel faiz ${fmt(r.real)} puan · büyüme %${fmt(S.g)}`,...r.log].map(s=>`<li>${s}</li>`).join('');
-  $('rep').hidden=false;
+  $('rep').hidden=false;$('dotG').classList.add('on');
   const [hl,sub]=headline(r);$('pHl').textContent=hl;$('pSub').textContent=sub;$('pDate').textContent=AY[(S.cal+11)%12];$('paper').hidden=false;
   if(r.resigned)toast('Şikago Ekolü Profesör istifa etti!');
   if(r.shock||r.caught){const t=$('top');t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
@@ -974,32 +1048,103 @@ function play(){if(!S||S.over||busy)return;
   checkAch();
   const v=verdict(S);
   if(v){S.over=true;freshD();render();store.set('yd3save',S);kavs.forEach(k=>openKav(k,true));push(()=>end(v));return}
-  S.ev=S.nextEv&&S.nextEv.t?S.nextEv:pickEvent(S);S.dil=pickDil(S);planNext(S);freshD();store.set('yd3save',S);render();
-  $('paper').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  S.ev=S.nextEv&&S.nextEv.t?S.nextEv:pickEvent(S);S.seen=(S.seen||[]).concat(S.ev.t).slice(-10);S.dil=pickDil(S);planNext(S);freshD();store.set('yd3save',S);render();
+  tab('Gundem');
   if(S.tut)tutAfter(S.m-1);
   kavs.forEach(k=>openKav(k,true));
   if(S.dil)push(openDil);
   if((S.m-1)%3===0&&!S.tut)push(openMeet);
 }
+
+/* ---------- DİNAMİK KARTLAR: derin devlet, yurt dışı, teklifler ---------- */
+const PARTIES=[{n:'Kalkınma ve Refah Partisi',ty:'iktidar',d:'iktidardaki parti'},{n:'Halkın Sesi Partisi',ty:'muhalefet',d:'ana muhalefet partisi'},{n:'Yeni Yol Partisi',ty:'yeni',d:'yeni kurulan genç parti'},{n:'Ulusal Denge Partisi',ty:'merkez',d:'merkezdeki köklü parti'}];
+const TRIPS=[['Washington','IMF ve Dünya Bankası yıllık toplantıları'],['Basel','Uluslararası Ödemeler Bankası toplantısı'],['İsviçre Alpleri','Dünya ekonomi forumu'],['Londra','Yatırımcı turu (roadshow)'],['Tokyo','G20 merkez bankaları toplantısı']];
+const DDO=[
+ ['Faizi bu ay 4 puan indireceksiniz.','Faizi 4 puan indir','Siyasi irade rahatlar; kredibilite zarar görür, şaibe birikir.',S=>{S.rate=Math.max(0,S.rate-4);S.pol+=8;S.cred-=8;S.saibe+=5}],
+ ['Bir holdinge kamu bankasından kredi açılacak. İsim sorulmayacak.','Krediyi açtır','Holding rahatlar; bütçe ve şaibe şişer.',S=>{S.fiscal+=1;S.real+=5;S.saibe+=10}],
+ ['Rezervden "dost" ithalatçılara ucuz döviz verilecek.','Dövizi ver','Can barından 4 mlr $ gider, şaibe hızla artar.',S=>{S.nr-=4;S.real+=4;S.saibe+=12}],
+ ['Kurumdaki muhalif ekonomist uzaklaştırılacak.','Ekonomisti görevden al','Kurum içi itibar ve basın ilişkin zarar görür.',S=>{S.cred-=6;S.basin-=8;S.saibe+=6}],
+ ['Enflasyon raporu "biraz" yumuşatılacak.','Raporu yumuşat','Resmî rakam güzelleşir; gerçek değişmez, şaibe artar.',S=>{S.gap+=4;S.basin-=4;S.saibe+=8}]];
+const DDW=['Kapı çalmadan açıldı. Takım elbiseli, kimliği belirsiz bir adam oturdu ve çayını kendisi doldurdu.','Gece yarısı makam telefonu çaldı. Ses tanıdık değil ama ne istediğini çok iyi biliyor.','Bir resepsiyonda arkandan yaklaşan adam kulağına eğildi: "Sizi tanıyan dostlarınız var."'];
+const OPS=['Hakkında asılsız ihbarlar servis edildi.','Kuruma "olağanüstü" müfettiş görevlendirildi.','Trol hesaplardan karalama kampanyası başlatıldı.','Telefon kayıtların bir televizyon kanalına sızdırıldı.'];
+const DYN={
+ dd:(S,o)=>{const x=DDO[o.v];return {who:'Gölgedeki ziyaretçi',t:'Derin devlet kapıda',txt:`${DDW[o.w]} "${x[0]}"`,
+  a:[x[1],x[2],S=>{x[3](S);S.ddObey++}],
+  b:['Reddet: "Bu kurum bağımsızdır."','Kredibilite ve basın kazanırsın. Ama adam gülümseyerek çıktı: "Pişman olacaksınız." Bir iki ay içinde sana karşı operasyon gelebilir; halk ya da basınla aran iyiyse (60+) atlatırsın.',S=>{S.ddRefuse++;S.cred+=3;S.basin+=3;S.op=S.m+1+Math.floor(rnd()*2);S.opWhy=pk(OPS)}]}},
+ trip:(S,o)=>{const [yer,ne]=TRIPS[o.v];return {who:'Dış ilişkiler müdürlüğü',t:`${yer} daveti`,txt:`${ne} için ${yer}'e davetlisin. Dünya basını orada; ama ülkede işler yoğun.`,
+  a:['Git','Yabancı yatırımcı ve basınla tanışırsın. Siyasi irade "yurt dışında gezmiş" der. Orada biriyle karşılaşabilirsin.',S=>{S.hot+=5;S.cds-=15;S.basin+=3;S.pol-=3;
+    const nn=Math.floor(rnd()*NAT.length);if(rnd()<.55)S.dilNext={id:'spy',n:nn,yer};else if(S.cred>=60&&!S.jobDone&&rnd()<.35){S.jobDone=1;S.dilNext={id:'job',n:nn}}}],
+  b:['Gitme, ülkede kal','Siyasi irade memnun; uluslararası fırsat kaçar.',S=>{S.pol+=2}]}},
+ spy:(S,o)=>{const n=NAT[o.n];return {who:`${o.yer||'Otel'} lobisi`,t:'Bir kahve daveti',txt:`Otel lobisinde biri yanına yaklaştı: "${n} adına konuşuyorum. Sizin için faydalı bilgilerimiz var. Bir kahve?"`,
+  a:['Görüş','Üç ay boyunca büyük şoklardan önceden haberin olur, yabancı fonlar ilgilenir. Ama bu görüşme ileride başına bela olabilir.',S=>{S.spyMet++;S.spyInfo=S.m+3;S.hot+=4;S.saibe+=6;planNext(S)}],
+  b:['Reddet ve rapor et','Kredibilite ve siyasi güven kazanırsın.',S=>{S.cred+=2;S.basin+=2;S.pol+=3}]}},
+ job:(S,o)=>{const n=NAT[o.n];return {who:`${n} hükümeti`,t:'Yurt dışından başkanlık teklifi',txt:`${n}, merkez bankası başkanlığını sana teklif ediyor. Maaş on kat, ekip senin seçimin. Kabul edersen buradaki görevin biter.`,
+  a:['Kabul et ve git','Oyun biter; hikâyen orada devam eder.',S=>{S.ending=['Yurt dışına transfer',`${n} merkez bankası başkanı oldun.`,'job',n]}],
+  b:['"Ülkemde görevim var"','Halk, basın ve siyasi irade bu vefayı sever.',S=>{S.pol+=5;S.halk+=3;S.basin+=4}]}},
+ siyaset:(S,o)=>{const P=PARTIES[o.v],c=CITIES[o.c];return {who:P.n,t:'Siyasete girme teklifi',txt:`${P.n} (${P.d}) sana ${c} milletvekili adaylığı ve ekonomiden sorumlu genel başkan yardımcılığı teklif ediyor. Kabul edersen bugün istifa edip seçime girersin.`,
+  a:['Kabul et, siyasete gir','Oyun biter; seçilip seçilmeyeceğin bugünkü itibarına ve partiye bağlı.',S=>{S.ending=['Siyasete girdin',`${P.n}'nden ${c} milletvekili adayı oldun.`,'siyaset',P.ty,P.n,c]}],
+  b:['Teşekkür et, reddet','Görevine devam edersin.',S=>{if(P.ty==='iktidar')S.pol-=4;else S.pol+=3}]}},
+};
+const DYNREC={dd:1,trip:0,spy:1,job:1,siyaset:1};
 const REC={"bakan": 1, "sanayi": 1, "gazeteci": 1, "swap": 0, "trend": 1, "asgari": 1, "kripto": 1, "londra": 0, "altin": 0, "kamu": 1, "muhabir": 1, "fenomen": 0, "tanzim": 1, "ostim": 1, "araba": 0, "kyk": 0};
-function openDil(){const d=DILS.find(x=>x.id===(S.dil&&S.dil.id));if(!d){nextQ();return}
-  $('dWho').textContent=d.who;$('dT').textContent=d.t;$('dB').textContent=d.txt;
-  const rc=S.help>=3?REC[d.id]:-1;$('dCh').innerHTML=[d.a,d.b].map((o,i)=>`<button data-i="${i}" ${i===rc?'style="border:2px solid #f0b44c"':''}>${i===rc?'<span class="kvb" style="margin-bottom:4px">Nermin Hoca bunu öneriyor</span><br>':''}${o[0]}<small>${o[1]}</small></button>`).join('');
-  $('dCh').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.dataset.i==='0'?d.a:d.b;o[2](S);S.usedDil.push(d.id);
-    ['pol','real','hot','halk','cred','saibe'].forEach(k=>S[k]=Math.max(0,Math.min(100,S[k])));S.dil=null;D.rate=S.rate;$('dil').classList.remove('on');store.set('yd3save',S);render();toast('Kararın kayda geçti');nextQ()});
+function openDil(){const o=S.dil||{};const d=DYN[o.id]?DYN[o.id](S,o):DILS.find(x=>x.id===o.id);if(!d){nextQ();return}
+  $('dil').querySelector('.who svg').style.filter=o.id==='dd'?'grayscale(1) brightness(.4)':o.id==='spy'?'hue-rotate(160deg)':'';$('dWho').textContent=d.who;$('dT').textContent=d.t;$('dB').textContent=d.txt;
+  const rc=S.help>=3?(DYN[o.id]?DYNREC[o.id]:REC[o.id]):-1;$('dCh').innerHTML=[d.a,d.b].map((o,i)=>`<button data-i="${i}" ${i===rc?'style="border:2px solid #f0b44c"':''}>${i===rc?'<span class="kvb" style="margin-bottom:4px">Selahattin Hoca bunu öneriyor</span><br>':''}${o[0]}<small>${o[1]}</small></button>`).join('');
+  $('dCh').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ch=b.dataset.i==='0'?d.a:d.b;ch[2](S);if(!DYN[o.id])S.usedDil.push(o.id);
+    ['pol','real','hot','halk','cred','saibe','basin'].forEach(k=>S[k]=Math.max(0,Math.min(100,S[k]??50)));S.dil=null;D.rate=S.rate;$('dil').classList.remove('on');
+    const v=verdict(S);if(v){S.over=true;store.set('yd3save',S);render();push(()=>end(v));nextQ();return}
+    if(S.dilNext){S.dil=S.dilNext;S.dilNext=null;push(openDil)}store.set('yd3save',S);render();toast('Kararın kayda geçti');nextQ()});
   $('dil').classList.add('on')}
-function end([t,b]){const w=won(S),sc=score(S),inf=annual(S),di=DIFS.indexOf(S.dif||'orta');
+
+/* ---------- HİKÂYE ÜRETİCİ ---------- */
+function epilogue(S,v){const inf=annual(S),H=S.halk,B=S.basin??50,C=S.cred,Sa=Math.max(S.maxSaibe||0,S.saibe),kind=v[2],P=[];
+  const dirty=Sa>=60||S.caught>=2||(S.ddObey||0)>=2,yrs=Math.round(rr(2,9));
+  const legal=()=>{if(!dirty)return;const ay=Math.round(rr(4,18));
+    if(H>=70&&B>=60)P.push(`Görevden ayrıldıktan ${ay} ay sonra savcılık "gölge masa" dosyasını açtı. Ama halk ve basın senin yanındaydı; davada beraat ettin ve adliye çıkışında alkışlarla karşılandın.`);
+    else P.push(`Görevden ayrıldıktan ${ay} ay sonra savcılık "gölge masa" dosyasını açtı. ${S.ddObey>=2?'Derin devletin sana verdiği emirlerin hiçbiri yazılı değildi; faturayı tek başına ödedin. ':''}Mahkeme ${yrs} yıl hapis cezası verdi. Anılarını cezaevinde yazdın: "Kuru tuttum, kendimi tutamadım."`)};
+  if(kind==='siyaset'){const ty=v[3],party=v[4],city=v[5];
+    const ch={iktidar:S.pol>=50&&H>=45,muhalefet:H>=55&&S.pol<55,yeni:H>=65&&B>=55,merkez:H>=50&&C>=60}[ty];
+    if(ch){P.push(`${city} seçim gecesi sandıklar açıldığında sonuç netti: ${party} listesinden milletvekili seçildin. ${H>=70?'Mitinglerde "simidi ucuzlatan başkan" diye karşılandın.':'Kıl payı da olsa Meclis\'e girdin.'}`);
+      if(H>=72&&C>=70&&Sa<30&&inf<30)P.push(`${Math.round(rr(4,8))} yıl sonra partinin cumhurbaşkanı adayı oldun ve ikinci turda seçildin. İlk icraatın Merkez Bankası\'nın bağımsızlığını anayasal güvenceye almak oldu.`);
+      else if(C>=60)P.push('Meclis\'te Plan ve Bütçe Komisyonu başkanı oldun. Bütçe görüşmelerinde slaytların televizyonlarda en çok izlenen yayınlar arasına girdi.');
+      else P.push('Meclis\'te sıradan bir milletvekili olarak kaldın; ekonomi tartışmalarında sözün eskisi kadar dinlenmedi.')}
+    else P.push(`Seçim gecesi ${city}'de sonuçlar hayal kırıklığı oldu: ${party} listesinden seçilemedin. ${ty==='iktidar'&&H<45?'Halk, enflasyonun faturasını sana kesti.':ty==='yeni'?'Yeni parti barajı aşamadı.':'Kamuoyu seni hâlâ "Merkez Bankası Başkanı" olarak görüyordu, siyasetçi olarak değil.'} Sonraki yıllarda televizyonlarda ekonomi yorumcusu oldun.`);
+    legal();return P}
+  if(kind==='job'){const n=v[3];
+    if(C>=70&&Sa<40)P.push(`${n}'de göreve başladın. İki yıl içinde enflasyonu tek haneye indirdin; uluslararası basın seni "yılın merkez bankacısı" seçti. Ülkende ise bir kesim "keşke gitmeseydi" dedi, diğeri "kaçtı" diye manşet attı.`);
+    else P.push(`${n}'de göreve başladın ama orada da işler karıştı: yerel siyasetçiler seni "yabancı teknokrat" diye hedef aldı. Üç yıl sonra sessizce görevi bıraktın.`);
+    legal();return P}
+  if(kind==='tutuklama'){P.push(`${v[1]} Tutukluluğun ${Math.round(rr(3,14))} ay sürdü. ${H>=60||B>=60?'Halkın ve basının baskısıyla tahliye edildin; sonraki yıllarda bağımsız merkez bankacılığın sembol isimlerinden biri oldun.':'Tahliye edildiğinde kimse kapıda değildi. Bir sahaf dükkânı açtın; vitrine ilk koyduğun kitap Dornbusch oldu.'}`);return P}
+  const w=won(S),sc=score(S);
+  if(w){
+    if(sc>=1700&&inf<25&&H>=68&&Sa<30){P.push(`Seçimden sonra görev süren uzatıldı; ikinci döneminde enflasyon %${Math.max(2,Math.round(inf/3))}'e indi.`);
+      P.push(pk([`Altı yıl sonra halk seni sokakta durdurup "aday ol" demeye başladı. Bağımsız aday olarak girdiğin cumhurbaşkanlığı seçimini %${Math.round(rr(51,58))} ile kazandın.`,`Bir parti seni genel başkan yaptı; iki seçim sonra cumhurbaşkanı seçildin. Yemin töreninde cebinden bir simit çıkarıp "bunun fiyatını unutmadım" dedin.`]))}
+    else if(sc>=1300)P.push(pk(['Görevin bitince Basel\'deki uluslararası bir kuruma danışman oldun. Ders kitaplarında senin dönemin "yumuşak iniş" örneği olarak okutuluyor.','Bir üniversitede kürsü kurdun. Öğrencilerin dersini "Yönetimli Dalgalanma" lakabıyla anlatıyor.','Hatıratın çok satanlar listesine girdi: "Kur, Kriz ve Kahve".']));
+    else P.push(pk(['Görev süren uzatılmadı. Emekli olup memleketinde bir simit fırını açtın; fiyatları artık sen belirliyorsun.','Bir süre televizyon programlarına çıktın, sonra köyüne çekilip arıcılık yaptın. Bal fiyatlarını enflasyona endekslemedin.']));
+  }else{
+    const t=v[0];
+    if(t==='Görevden alındın')P.push(pk(['Gece yarısı kararnamesiyle gittin. Ertesi sabah yerine gelen isim ilk iş olarak faizi indirdi; kur bir haftada %15 yükseldi ve birçok kişi seni aradı.','Görevden alındıktan sonra bir yatırım bankasında baş ekonomist oldun; raporların piyasada senin döneminden daha çok okunuyor.']));
+    else if(t==='Sokaklar karıştı')P.push('Meydanlarda "hayat pahalılığı" pankartları açıldı; hükümet seni feda etti. Yıllar sonra bir belgeselde "çok geç sıkılaştırdım" diye itiraf ettin.');
+    else if(t==='Döviz krizi')P.push('Kriz IMF programıyla sonuçlandı. Senin adın kriz tarihinde bir dipnot oldu; iktisat sınavlarında "Dornbusch sıçramasına örnek veriniz" sorusunun cevabı.');
+    else if(t==='Hiperenflasyon')P.push('Para birimi değiştirildi, sıfırlar atıldı. Yeni banknotlarda kimsenin imzası yoktu, ama herkes senin imzanı hatırlıyordu.');
+    else if(t==='Soruşturma komisyonu')P.push('Meclis soruşturma komisyonu kuruldu; ifade verirken kameralar hep seni çekti.');
+    else P.push('Görevini tamamlayamadın; ama bu deneyim sonraki başkanlar için bir ders oldu.');
+  }
+  legal();return P}
+
+function end(v){const [t,b]=v;const w=won(S),sc=score(S),inf=annual(S),di=DIFS.indexOf(S.dif||'orta');
   const xp=(Math.min(S.m-1,MAXM))*8+(w?100+di*50:0),it=Math.round(sc/100)+(w?10:0);gainXP(xp);gainIt(it);let unl='';
   if(w){if(!prof.won.includes(S.dif))prof.won.push(S.dif);const nx=DIFS[di+1];if(nx&&!prof.unl.includes(nx)&&di>=1){prof.unl.push(nx);unl=DIF[nx].n}saveProf()}
-  $('eRank').textContent=rank(sc,w);$('eT').textContent=t;$('eB').textContent=b;
+  $('eRank').textContent=v[2]==='siyaset'||v[2]==='job'?'Yeni bir sayfa':v[2]==='tutuklama'?'Karanlık bir sayfa':rank(sc,w);$('eT').textContent=t;$('eB').textContent=b;
   $('eL').innerHTML=[`Puan: <b>${sc}</b>`,`Süre: ${Math.min(S.m-1,MAXM)} ay`,`Yıllık enflasyon: %${fmt(inf)}`,`Simit: ${fmt(prices()[0][2])} (başlangıçta ${fmt(.44*S.fx0)})`,`Can barı: ${fmt(S.nr)} mlr $`,`Kur: ${fmt(S.fx,2)} (başlangıç ${fmt(S.fx0,2)})`,`Kredibilite ${fmt(S.cred,0)} · Halk ${fmt(S.halk,0)} · Şaibe ${fmt(S.saibe,0)}`,S.stopped?'Ani duruş yaşandı':'Ani duruş yaşanmadı',`<b>+${xp} XP · +${it} itibar</b> (kariyer seviyesi ${lvl()})`,...(unl?[`<b>Yeni zorluk açıldı: ${unl}!</b>`]:[])].map(s=>`<li>${s}</li>`).join('');
   const best=store.get('yd3best')||0;if(sc>best)store.set('yd3best',sc);
+  $('eStory').innerHTML=epilogue(S,v).map(x=>`<p>${x}</p>`).join('');
   $('end').classList.add('on')}
 
 /* ---------- ÖĞRETİCİ ---------- */
 const TUT={
  1:[['office','Hoş geldin Başkan! Burası makam odan. Ekonomi bozuldukça oda da değişir: ışıklar söner, kâğıtlar buruşur, telefon susmaz.'],
-    ['top','Ben Nermin Hoca, ilk üç ay yanındayım. Bu büyük rakam kur: 1 dolar kaç para? Kur yükselirse ithal mallar, bir ay sonra da her şey pahalanır.'],
+    ['top','Ben Selahattin Hoca, ilk üç ay yanındayım. Bu büyük rakam kur: 1 dolar kaç para? Kur yükselirse ithal mallar, bir ay sonra da her şey pahalanır.'],
     ['hpBox','Bu senin can barın: net rezerv. Kuru tutmak için döviz sattıkça erir. Kırmızı çizgiyi (−40) geçersen piyasa paniğe kapılır ve kur bir anda %40 sıçrar.'],
     ['carsi','Rakamlara boğulma. Enflasyonu çarşıdan izle: simit, ekmek, çay, benzin. Başlangıçtan bu yana ne kadar pahalandıklarını görürsün.'],
     ['facCard','Seni dört aktör izliyor. Siyasi irade ya da halk sıfıra inerse oyun biter. Yanlarındaki kelimeler ruh hallerini gösterir.'],
@@ -1021,7 +1166,7 @@ let tq=[],tIdx=0,spotEl=null;
 function coach(steps){push(()=>{tq=steps;tIdx=0;showStep()})}
 function showStep(){if(spotEl){spotEl.classList.remove('spot','pulse');spotEl=null}
   if(tIdx>=tq.length){$('coach').classList.remove('on');document.body.classList.remove('coaching');nextQ();return}
-  const [id,txt]=tq[tIdx];const el=$(id);
+  const [id,txt]=tq[tIdx];const el=$(id);const tb=el&&el.closest('.tab');if(tb&&!tb.classList.contains('on'))tab(tb.id.slice(3));
   if(id==='extra')el.open=true;
   if(el){spotEl=el;el.classList.add('spot','pulse');const sheet=$('coach');sheet.classList.add('on');document.body.classList.add('coaching');const hFree=innerHeight-sheet.offsetHeight-70,r=el.getBoundingClientRect();scrollTo(0,r.top+scrollY-(r.height<hFree?70+(hFree-r.height)/2:70))}
   $('cTxt').textContent=txt;$('cStep').textContent=`${tIdx+1} / ${tq.length}`;$('cNext').textContent=tIdx===tq.length-1?'Tamam':'İleri';$('coach').classList.add('on')}
@@ -1030,14 +1175,14 @@ $('cSkip').onclick=()=>{S.tut=false;store.set('yd3save',S);tIdx=tq.length;showSt
 function tutAfter(m){if(m===1)coach(TUT.a1);else if(m===2)coach(TUT.a2);else if(m===3){coach(TUT.a3);S.tut=false;store.set('yd3save',S)}}
 
 /* ---------- BAŞLAT ---------- */
-function start(key,tut){S=newGame(key,tut?'enkolay':selDif,{noHelp:!tut&&$('noHelp').checked,decor:prof.decor.slice()});S.tut=!!tut;S.team=tut?['hazine']:selTeam.slice();lastLvl=-1;planNext(S);S.ev=tut?{t:'Göreve hoş geldin',b:'İlk PPK toplantın. Acele yok; Nermin Hoca sana masayı gösterecek.',k:''}:{t:'Göreve hoş geldin',b:`${PS[key].desc} İlk PPK toplantısı başlıyor.`,k:''};
+function start(key,tut){S=newGame(key,tut?'enkolay':selDif,{noHelp:!tut&&$('noHelp').checked,decor:prof.decor.slice()});S.tut=!!tut;S.team=tut?['hazine']:selTeam.slice();lastLvl=-1;planNext(S);S.ev=tut?{t:'Göreve hoş geldin',b:'İlk PPK toplantın. Acele yok; Selahattin Hoca sana masayı gösterecek.',k:''}:{t:'Göreve hoş geldin',b:`${PS[key].desc} İlk PPK toplantısı başlıyor.`,k:''};
   freshD();$('rep').hidden=true;$('paper').hidden=true;['end','pause','dil','kvO'].forEach(i=>$(i).classList.remove('on'));Q.length=0;busy=false;
-  store.set('yd3save',S);show('game');render();if(tut)coach(TUT[1])}
+  store.set('yd3save',S);show('game');tab('Masa');render();if(tut)coach(TUT[1])}
 function resume(){const sv=store.get('yd3save');if(!sv)return;S=sv;S.dif=S.dif||'orta';if(S.help===undefined)S.help=DIF[S.dif].help;S.decor=prof.decor.slice();lastLvl=-1;S.team=S.team||[];S.pending=S.pending||[];Q.length=0;busy=false;
-  freshD();$('rep').hidden=true;$('paper').hidden=true;show('game');render();if(S.dil)push(openDil)}
+  freshD();$('rep').hidden=true;$('paper').hidden=true;S.basin=S.basin??50;S.seen=S.seen||[];show('game');tab('Masa');render();if(S.dil)push(openDil)}
 
 /* ---------- OLAYLAR ---------- */
-$('bNew').onclick=setup;$('bRoom').onclick=openDecor;$('bMg').onclick=mgMenu;$('bStart').onclick=()=>start(sel,false);$('bCont').onclick=resume;$('bTut').onclick=()=>start('anadolu',true);
+$('bNew').onclick=setup;$('toMasa').onclick=()=>tab('Masa');$('newsMini').onclick=()=>tab('Gundem');$('bRoom').onclick=openDecor;$('bMg').onclick=mgMenu;$('bStart').onclick=()=>start(sel,false);$('bCont').onclick=resume;$('bTut').onclick=()=>start('anadolu',true);
 $('bGuide').onclick=()=>{back='menu';show('guide')};$('bAch').onclick=()=>show('achS');$('bKav').onclick=()=>{back='menu';show('kavS')};
 const goBack=()=>{if(back==='game'){show('game');render()}else show('menu')};
 $('gBack').onclick=goBack;$('kBack').onclick=goBack;
