@@ -101,6 +101,7 @@ input[type=range]{width:100%;accent-color:var(--r);height:44px}
 .rep li{margin:4px 0}.up{color:var(--r)}.dn{color:var(--gl)}
 .why{background:var(--g2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .ov{position:fixed;inset:0;background:rgba(5,15,10,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:12}
+#decO,#mgO{z-index:15}
 .ov.on{display:flex}.ov .card{max-width:520px;width:100%;max-height:92vh;overflow:auto}
 .ov h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:4px 0 8px;text-wrap:balance}
 .who{display:flex;gap:12px;align-items:center}.who svg{flex:none}
@@ -134,6 +135,21 @@ details.g ul{padding-left:20px}
 .ring{animation:ring .4s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes ring{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 .throw{animation:th 1.8s ease-in infinite;transform-box:fill-box}@keyframes th{0%{transform:translate(0,0) rotate(0)}60%{transform:translate(38px,-46px) rotate(200deg)}100%{transform:translate(70px,6px) rotate(380deg)}}
 .blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.2}}
+.prof{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;margin:0 0 6px}
+.xp{height:8px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px}.xp i{display:block;height:100%;background:#f0b44c}
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dgrid button{padding:6px 2px;min-height:58px;font-size:14px;line-height:1.15}
+.dgrid button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.dgrid small{display:block;font-weight:400;font-size:11px;opacity:.85}
+@media(max-width:430px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lock{opacity:.5}
+.adv{border:2px solid #f0b44c}.adv p{margin:4px 0 10px}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.mgA{position:relative;height:300px;border-radius:14px;background:var(--g2);overflow:hidden;touch-action:manipulation}
+.bill{position:absolute;width:64px;height:36px;min-height:0;min-width:0;border-radius:6px;padding:0;font:800 15px Archivo;color:#fff;background:#2f8a55;border:2px solid #1a5a35;animation:pop .2s}
+.bill.fake{background:#b3202f;border-color:#7a1018}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.tbar{height:8px;border-radius:5px;background:var(--g2);overflow:hidden;margin:8px 0}.tbar i{display:block;height:100%;background:var(--y);transition:width .1s linear}
 .flash{animation:f .7s}@keyframes f{0%{filter:brightness(2) saturate(3)}100%{}}
 .pulse{animation:p 1.6s infinite}@keyframes p{50%{box-shadow:0 0 0 4px #f0b44c,0 0 0 100vmax rgba(5,15,10,.45)}}
 @media(prefers-reduced-motion:reduce){.flash,.pulse,.steam,.ring,.throw,.blink{animation:none}.bar i,.fb i,.sbar i{transition:none}}
@@ -145,9 +161,12 @@ details.g ul{padding-left:20px}
   <div class="menuArt" id="menuArt"></div>
   <h1>Yönetimli Dalgalanma</h1>
   <p>Kriz simülatörü. Kur serbest görünüyor; onu tutan sensin.</p>
+  <div class="prof" id="profBox"></div>
   <button class="mb" id="bCont" hidden>Devam et<small id="contInfo"></small></button>
   <button class="mb hi" id="bTut">Öğretici ile başla<small>İlk kez mi? 3 ayda temel kavramları oynayarak öğren</small></button>
   <button class="mb" id="bNew">Yeni oyun<small>Ülkeni seç, göreve başla</small></button>
+  <button class="mb ghost" id="bRoom">Makam odam<small>İtibarınla odanı döşe, kalıcı avantaj kazan</small></button>
+  <button class="mb ghost" id="bMg">Mini oyunlar<small>Antrenman yap, itibar kazan</small></button>
   <button class="mb ghost" id="bKav">Kavramlar<small id="kavInfo">0 açıldı</small></button>
   <button class="mb ghost" id="bGuide">Rehber<small>Kurallar ve ipuçları</small></button>
   <button class="mb ghost" id="bAch">Başarımlar<small id="achInfo"></small></button>
@@ -156,7 +175,7 @@ details.g ul{padding-left:20px}
 
 <section class="scr" id="setup">
   <div class="bar0"><button data-go="menu" aria-label="Geri">←</button><h2>Ülkeni seç</h2></div>
-  <div class="wrap"><div class="cty" id="ctys"></div><h3 style="margin-top:20px">PPK kadronu seç <span class="hint">(en fazla 2 koltuk)</span></h3><p class="hint" style="margin:0 0 8px">Her birinin bir gücü ve bir bedeli var. Oyun içinde kovabilir ya da boş koltuğa atama yapabilirsin; ama kovmak risk primini sıçratır.</p><div class="cty" id="teamPick"></div><button class="big" id="bStart" style="margin-top:16px">Göreve başla</button></div>
+  <div class="wrap"><h3 style="margin-top:4px">Zorluk</h3><div class="dgrid" id="difs"></div><p class="hint" id="difDesc" style="margin:8px 0"></p><label class="chk" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="noHelp" style="width:22px;height:22px"> Yardımcısız oyna (danışman önerisi, tahmin kutusu ve açıklamalar kapalı)</label><h3 style="margin-top:16px">Ülke</h3><div class="cty" id="ctys"></div><h3 style="margin-top:20px">PPK kadronu seç <span class="hint" id="seatTxt">(en fazla 2 koltuk)</span></h3><p class="hint" style="margin:0 0 8px">Her birinin bir gücü ve bir bedeli var. Oyun içinde kovabilir ya da boş koltuğa atama yapabilirsin; ama kovmak risk primini sıçratır.</p><div class="cty" id="teamPick"></div><button class="big" id="bStart" style="margin-top:16px">Göreve başla</button></div>
 </section>
 
 <section class="scr" id="kavS">
@@ -185,11 +204,25 @@ details.g ul{padding-left:20px}
       <li><b>KKM:</b> Dövize kaçışı durdurur; kur yükselirse faturayı Hazine öder.</li>
       <li><b>İhracat bedeli bozdurma:</b> Rezerv getirir, ihracatçıyı kızdırır.</li>
       <li><b>IMF:</b> Can barı −25'in altına inince açılır. Para ve güven getirir; siyasi bedeli ağırdır.</li></ul></details>
+    <details class="g"><summary>Zorluk ve kariyer</summary><ul>
+      <li>Beş seviye var: En kolay, Kolay, Orta, Zor, Çok zor. En kolay ve Kolay açıktır; bir sonraki seviye, öncekinde seçime ulaşınca açılır.</li>
+      <li>Yardım seviyeden seviyeye azalır. En kolayda Nermin Hoca her ay somut öneri verir ve tek dokunuşla uygulanır; Kolayda sadece yön gösterir; Ortada yalnız tahmin kutusu ve açıklama kalır; Zorda tahmin kutusu rakam vermez; Çok zorda hiç yardım yoktur.</li>
+      <li>İstersen her seviyede "Yardımcısız oyna" kutusunu işaretleyebilirsin.</li>
+      <li>Her oyun kariyer puanı (XP) kazandırır. Seviye atladıkça daha güçlü PPK üyeleri açılır; 4. seviyede üçüncü koltuk gelir.</li></ul></details>
+    <details class="g"><summary>Yönetim toplantısı ve makam odası</summary><ul>
+      <li>Her üç ayda bir yönetim toplantısı yapılır. Bir gündem maddesi seçersin: personel eğitimi, yatırımcı sunumu, etik kurulu gibi.</li>
+      <li>İyi geçen aylar, oyun sonu puanı ve mini oyunlar <b>itibar</b> kazandırır. İtibarla makam odana eşya alırsın; her eşyanın küçük ama kalıcı bir avantajı vardır.</li></ul></details>
+    <details class="g"><summary>Mini oyunlar</summary><ul>
+      <li><b>Rezerv topla:</b> 12 saniyede yeşil dolarları topla, kırmızı sahte paralardan kaç. Can barına döviz ekler.</li>
+      <li><b>Kavram eşleştir:</b> Tanımı oku, doğru kavramı seç. Kredibilite kazandırır.</li>
+      <li><b>Basın toplantısı:</b> Gazetecilere süre dolmadan doğru cevabı ver. Halk ve kredibilite kazandırır.</li>
+      <li>Oyun içinde ayda bir mini oyun hakkın var. Üçünü de kazanınca odana kupa gelir.</li></ul></details>
     <details class="g"><summary>PPK kadrosu</summary><ul>
       <li><b>Şikago Ekolü Profesör:</b> Risk primi her ay 20 baz puan düşük. Arka kapı döviz satışı ya da gölge masa kullanırsan istifa edip mektubu basına sızdırır.</li>
       <li><b>Eski Hazineci:</b> Büyük şokları ve ani duruş riskini bir ay önceden haber verir. Siyasi İrade ile kavgalıdır, sabrı her ay biraz erir.</li>
       <li><b>Siyasi Paraşüt:</b> Siyasi İrade'nin sabrı daha yavaş düşer, faiz indirince prestij kazanırsın. Açıklamaların etkisizdir, kur geçişkenliği kötüleşir.</li>
-      <li>En fazla iki koltuk var. Birini kovmak risk primini sıçratır; Paraşüt'ü kovmak ayrıca hükümeti kızdırır.</li></ul></details>
+      <li><b>Usta İletişimci</b> (3. seviye), <b>Eski IMF Uzmanı</b> (4), <b>Nobel Adayı İktisatçı</b> (5) ve <b>Efsane Başkan Yardımcısı</b> (7) kariyerin ilerledikçe açılır.</li>
+      <li>Başta iki koltuk var, 4. seviyede üçüncüsü açılır. Birini kovmak risk primini sıçratır; Paraşüt'ü kovmak ayrıca hükümeti kızdırır.</li></ul></details>
     <details class="g"><summary>Gölge masa (kayıt dışı araçlar)</summary>
       <p>Kuralları esneten araçlar. Kısa vadede mucize gibidir; her biri <b>şaibe</b> biriktirir. Şaibe arttıkça her ay yakalanma ihtimalin büyür. Yakalanırsan kredibilite ve halk desteği çöker; şaibe 100'e ulaşırsa soruşturma komisyonu oyunu bitirir.</p><ul>
       <li><b>Para bas:</b> Hazine'ye karşılıksız avans. Herkes mutlu, enflasyon hariç.</li>
@@ -250,6 +283,8 @@ details.g ul{padding-left:20px}
     <section class="card" id="facCard"><h2>Aktörler</h2><div id="facs"></div></section>
     <section class="card" id="kadro"><h2>PPK kadrosu</h2><div id="team"></div></section>
 
+    <section class="card adv" id="advCard" hidden><div class="who"><svg width="40" height="40" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f0b44c"/><circle cx="28" cy="22" r="9" fill="#5c3d06"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="#5c3d06"/></svg><div><b>Nermin Hoca öneriyor</b><div class="hint" id="advLvl"></div></div></div><p id="advTxt"></p><button class="big" id="advGo" style="min-height:46px;font-size:16px">Öneriyi uygula</button></section>
+    <section class="card" id="mgCard"><div class="row"><h2 style="margin:0">Mola: mini oyun</h2><span class="hint" id="mgTxt"></span></div><div class="seg" id="mgBtns" style="margin-top:8px"></div></section>
     <section class="card" id="tools">
       <h2>PPK masası</h2>
       <div class="tool" id="tFaiz"><div class="t"><b>Politika faizi <button class="q" data-kv="faiz" aria-label="Faiz">?</button></b><span class="hint">yıllık %</span></div>
@@ -296,6 +331,10 @@ details.g ul{padding-left:20px}
 <div class="ov" id="end"><div class="card"><div class="hint" id="eRank"></div><h1 id="eT"></h1><p id="eB"></p><ul id="eL"></ul><div class="ch"><button class="big" id="eAgain">Yeniden oyna</button><button id="eMenu">Ana menü</button></div></div></div>
 <div class="coach" id="coach"><div class="card"><div class="who"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f0b44c"/><circle cx="28" cy="22" r="9" fill="#5c3d06"/><path d="M11 47c3-9 10-13 17-13s14 4 17 13" fill="#5c3d06"/><rect x="19" y="18" width="18" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/></svg><div><div class="hint">Danışmanın Nermin Hoca</div><b id="cStep" class="n hint"></b></div></div>
   <p id="cTxt" style="margin:4px 0 10px"></p><div class="row"><button id="cSkip">Öğreticiyi kapat</button><button id="cNext" style="background:var(--g);color:#fff;border:0;flex:1">İleri</button></div></div></div>
+<div class="ov" id="meet"><div class="card"><div class="hint" id="mtSub"></div><h1>Yönetim toplantısı</h1><p id="mtTxt"></p><h3>Gündem maddesini seç</h3><div class="ch" id="mtCh"></div>
+  <div class="row" style="margin-top:12px"><button id="mtRoom" style="flex:1">Makam odasını düzenle</button></div></div></div>
+<div class="ov" id="decO"><div class="card"><div class="row"><h2 style="margin:0">Makam odası</h2><b class="n" id="itTxt"></b></div><div class="office" id="decPrev" style="margin:10px 0"></div><p class="hint" style="margin:0">Aldığın eşyalar kalıcıdır; bütün oyunlarda odanda durur ve avantaj sağlar. İtibarı oyun oynayarak, iyi aylar geçirerek ve mini oyun kazanarak toplarsın.</p><div id="decList"></div><button class="big" id="decClose" style="margin-top:10px">Kapat</button></div></div>
+<div class="ov" id="mgO"><div class="card"><div class="hint" id="mgSub"></div><h2 id="mgT" style="margin:2px 0 6px"></h2><div id="mgBody"></div></div></div>
 <div class="trans" id="trans" role="dialog" aria-label="Ay sonu"><div id="transArt"></div><div class="tcap" id="transCap"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -308,13 +347,28 @@ const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos',
 const MAXM=24,CRIT=-40,ALPHA=0.6,SWAP0=58;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 let rnd=Math.random;
-function newGame(key){const p=PS[key],mo=((1+p.inf/100)**(1/12)-1)*100;
-  return {key,m:1,cal:0,rate:p.rate,fx:p.fx,fx0:p.fx,fxCh:0,lastFx:1,mon:Array(12).fill(mo),nr:p.nr,swap:0,cds:p.cds,g:3.5,u:9.5,cred:50,
-   pol:p.pol,real:60,hot:50,halk:p.halk,brent:80,fed:4.5,ca:-1.2,fiscal:0,rrr:10,kkm:false,kkmS:0,cap:false,sur:0,imf:false,stopped:false,
-   saibe:0,gap:0,usedIll:false,caught:0,rebound:0,idx:1,brent0:80,hist:[{fx:p.fx,inf:p.inf}],maxRate:p.rate,over:false,ev:null,dil:null,usedDil:[],tut:false,team:[],prestij:0,pending:[],nextEv:null,warn:null,carCut:0,carBoom:0};}
+const DIF={
+ enkolay:{n:'En kolay',help:4,nr:15,pol:15,halk:15,ev:.4,mag:.6,decay:.5,catch:.7,desc:'Nermin Hoca her ay ne yapacağını söyler, tek dokunuşla uygularsın. Şoklar seyrek ve hafif.'},
+ kolay:{n:'Kolay',help:3,nr:8,pol:8,halk:8,ev:.55,mag:.8,decay:.75,catch:.85,desc:'Danışman yön gösterir; rakamı sen seçersin. Tahmin kutusu ve açıklamalar açık.'},
+ orta:{n:'Orta',help:2,nr:0,pol:0,halk:0,ev:.65,mag:1,decay:1,catch:1,desc:'Danışman yok. Sadece tahmin kutusu ve ay sonu açıklaması.'},
+ zor:{n:'Zor',help:1,nr:-5,pol:-5,halk:-5,ev:.75,mag:1.15,decay:1.15,catch:1.15,desc:'Tahmin kutusu sadece yön söyler, rakam vermez. Şoklar sık ve sert.'},
+ cokzor:{n:'Çok zor',help:0,nr:-12,pol:-10,halk:-10,ev:.85,mag:1.3,decay:1.3,catch:1.3,desc:'Hiç yardım yok: ne tahmin ne açıklama. Sadece rakamlar ve sen.'}};
+const DIFS=Object.keys(DIF);
+const DECOR={
+ bitki:{n:'Saksı bitkisi',p:10,b:'Ofise hayat katar: halk desteği her ay +0,3'},
+ saat:{n:'Duvar saati',p:15,b:'Dakiklik güven verir: kredibilite her ay +0,3'},
+ kahve:{n:'Kahve makinesi',p:20,b:'Bakanlık heyeti kahveye gelir: siyasi sabır %10 yavaş erir'},
+ ekran:{n:'Piyasa ekranı',p:25,b:'Piyasayı anlık izlersin: risk primi 10 baz puan düşük'},
+ akvaryum:{n:'Akvaryum',p:30,b:'Sakinleştirir: şaibe her ay 1 puan kendiliğinden azalır'},
+ diploma:{n:'Diploma duvarı',p:35,b:'Yatırımcıya güven verir: sıcak para her ay +0,3'},
+ kupa:{n:'Mini oyun kupası',p:0,b:'Üç mini oyunun hepsini kazanınca gelir: oyun sonu puanı +50',free:1}};
+function newGame(key,dif='orta',o={}){const p=PS[key],DF=DIF[dif],mo=((1+p.inf/100)**(1/12)-1)*100;
+  return {key,m:1,cal:0,rate:p.rate,fx:p.fx,fx0:p.fx,fxCh:0,lastFx:1,mon:Array(12).fill(mo),nr:p.nr+DF.nr,swap:0,cds:p.cds,g:3.5,u:9.5,cred:50,
+   pol:Math.min(100,p.pol+DF.pol),real:60,hot:50,halk:Math.min(100,p.halk+DF.halk),brent:80,fed:4.5,ca:-1.2,fiscal:0,rrr:10,kkm:false,kkmS:0,cap:false,sur:0,imf:false,stopped:false,
+   saibe:0,gap:0,usedIll:false,caught:0,rebound:0,idx:1,brent0:80,hist:[{fx:p.fx,inf:p.inf}],maxRate:p.rate,over:false,ev:null,dil:null,usedDil:[],tut:false,team:[],prestij:0,pending:[],nextEv:null,warn:null,carCut:0,carBoom:0,dif,help:o.noHelp?0:DF.help,decor:o.decor||[],riskUnit:0,mgM:0};}
 const annual=S=>(S.mon.reduce((a,x)=>a*(1+x/100),1)-1)*100;
 const official=S=>Math.max(0,annual(S)-S.gap);
-const expInf=S=>{const c=S.cred/100;return annual(S)*(1-0.45*c)+15*0.45*c};
+const expInf=S=>{const c=S.cred/100,w=(S.team||[]).includes('nobel')?.55:.45;return annual(S)*(1-w*c)+15*w*c};
 const beta=S=>PS[S.key].imp/70*0.4*((S.team||[]).includes('parasut')?1.1:1);
 
 // kind: eko | pol (siyasi/toplumsal) ; k: good/bad
@@ -403,21 +457,29 @@ const ILL=[
 ];
 
 const TEAM={
- sikago:{n:'Şikago Ekolü Profesör',r:'Ortodoks akademisyen · sıcak paranın sevgilisi',buff:'Görevdeyken risk primi (CDS) her ay 20 baz puan düşük.',deb:'Arka kapı döviz satışına ve gölge masaya asla onay vermez; yaparsan istifa mektubunu basına sızdırır.',hire:S=>{S.hot+=6;S.pol-=4}},
- hazine:{n:'Eski Hazineci',r:'Kriz kâhini · geçmiş krizlerin canlı arşivi',buff:'Büyük şoklar ve ani duruş riski bir ay önceden uyarı olarak masana gelir.',deb:'Büyümeye inanmaz, Siyasi İrade ile hep kavgalı: sabır barı her ay biraz erir.',hire:S=>{}},
- parasut:{n:'Siyasi Paraşüt',r:'İtaatkâr bürokrat · kabinenin güvendiği isim',buff:'Siyasi İrade\'nin sabrı daha yavaş düşer; faiz indirince prestij puanı kazanırsın.',deb:'Sözlü yönlendirmeni kimse ciddiye almaz; kur geçişkenliği %10 kötüleşir.',hire:S=>{S.pol+=5;S.cred-=4}},
+ sikago:{n:'Şikago Ekolü Profesör',lv:2,r:'Ortodoks akademisyen · sıcak paranın sevgilisi',buff:'Görevdeyken risk primi (CDS) her ay 20 baz puan düşük.',deb:'Arka kapı döviz satışına ve gölge masaya asla onay vermez; yaparsan istifa mektubunu basına sızdırır.',hire:S=>{S.hot+=6;S.pol-=4}},
+ hazine:{n:'Eski Hazineci',lv:1,r:'Kriz kâhini · geçmiş krizlerin canlı arşivi',buff:'Büyük şoklar ve ani duruş riski bir ay önceden uyarı olarak masana gelir.',deb:'Büyümeye inanmaz, Siyasi İrade ile hep kavgalı: sabır barı her ay biraz erir.',hire:S=>{}},
+ iletisim:{n:'Usta İletişimci',lv:3,r:'Basın danışmanı · kamera önünde doğmuş',buff:'Şahin açıklamaların 1,5 kat etkili; halk enflasyona %20 daha sabırlı.',deb:'Açıklama tutmazsa itibar kaybın iki katına çıkar.',hire:S=>{S.halk+=3}},
+ krizci:{n:'Eski IMF Uzmanı',lv:4,r:'Kriz yöneticisi · üç ülkenin krizini görmüş',buff:'Ani duruş eşiği −40 yerine −50; IMF\'ye gidersen siyasi bedel yarıya iner.',deb:'Kemer sıkma sever: halk desteği her ay biraz erir.',hire:S=>{S.cds-=20;S.halk-=3}},
+ nobel:{n:'Nobel Adayı İktisatçı',lv:5,r:'Dünyaca ünlü akademisyen · beklenti çapası',buff:'Enflasyon beklentileri hedefe çok daha sıkı bağlanır; kredibilite her ay +0,8.',deb:'Siyasetten anlamaz: Siyasi İrade\'nin sabrı her ay biraz erir.',hire:S=>{S.cred+=8;S.hot+=8;S.pol-=6}},
+ efsane:{n:'Efsane Başkan Yardımcısı',lv:7,r:'Herkesle konuşabilen eski kurt',buff:'Siyasi İrade, sanayici ve halk her ay biraz yumuşar.',deb:'Pahalıdır: bütçe açığı her ay biraz büyür.',hire:S=>{S.pol+=6;S.real+=6}},
+ parasut:{n:'Siyasi Paraşüt',lv:1,r:'İtaatkâr bürokrat · kabinenin güvendiği isim',buff:'Siyasi İrade\'nin sabrı daha yavaş düşer; faiz indirince prestij puanı kazanırsın.',deb:'Sözlü yönlendirmeni kimse ciddiye almaz; kur geçişkenliği %10 kötüleşir.',hire:S=>{S.pol+=5;S.cred-=4}},
 };
 function planNext(S){S.nextEv=pickEvent({...S,m:S.m+1,cal:(S.cal+1)%12});S.warn=null;
-  if((S.team||[]).includes('hazine')){const n=S.nextEv;
-    if(n&&n.k==='bad'&&((n.fxP||0)>=1.5||(n.cds||0)>=50||(n.fed||0)>0||(n.brent||0)>=8||(n.fiscal||0)>=1.5))S.warn=`Eski Hazineci uyarıyor: gelecek ay "${n.t}" bekleniyor. Önlemini şimdi al.`;
-    else if(S.nr<CRIT+15&&!S.stopped&&!S.imf)S.warn='Eski Hazineci uyarıyor: rezerv bu hızla erirse gelecek ay ani duruş yaşanabilir.'}}
+  const hz=(S.team||[]).includes('hazine'),who=hz?'Eski Hazineci':S.help>=4?'Nermin Hoca':'Risk birimi';
+  if(hz||S.help>=4||S.riskUnit>=S.m+1){const n=S.nextEv;
+    if(n&&n.k==='bad'&&((n.fxP||0)>=1.5||(n.cds||0)>=50||(n.fed||0)>0||(n.brent||0)>=8||(n.fiscal||0)>=1.5))S.warn=`${who} uyarıyor: gelecek ay "${n.t}" bekleniyor. Önlemini şimdi al.`;
+    else if(S.nr<CRIT+15&&!S.stopped&&!S.imf)S.warn=`${who} uyarıyor: rezerv bu hızla erirse gelecek ay ani duruş yaşanabilir.`}}
 
 function pickEvent(S){
   if(S.m===3)return {t:'FED şahin, emtia yükseliyor',b:'Fon çıkışı başladı. Kurda ciddi yukarı baskı var: faizi mi artıracaksın, rezerv mi yakacaksın?',k:'bad',fed:.25,hot:-2,brent:6,fxP:2,cds:30};
   if(S.tut&&S.m<3)return {t:'Sakin bir ay',b:'Piyasalar senin kararını bekliyor. Denemek için iyi bir an.',k:'good'};
   if(S.m>=17&&rnd()<.25)return {kind:'pol',t:'Seçim takvimi işliyor',b:'Hükümet harcamaları artırdı; mitinglerde müjdeler peş peşe.',k:'bad',pol:-5,fiscal:.6};
   if(S.rate-expInf(S)<-8&&rnd()<.5)return {t:'Mevduat sahipleri dövize koşuyor',b:'Negatif reel faiz hissedildi. Döviz bürolarında kuyruk var.',k:'bad',fxP:2.5,res:-2,halk:-3};
-  if(rnd()<.65){const ok=EVENTS.filter(e=>!e.need||e.need(S));return {...ok[Math.floor(rnd()*ok.length)]}}
+  const DF=DIF[S.dif||'orta'];
+  if(rnd()<DF.ev){const ok=EVENTS.filter(e=>!e.need||e.need(S));const e={...ok[Math.floor(rnd()*ok.length)]};
+    if(e.k==='bad'){['fxP','cds','oil','brent','fiscal'].forEach(k=>{if(e[k]>0)e[k]*=DF.mag});['hot','halk','pol','res','g','real','cred'].forEach(k=>{if(e[k]<0)e[k]*=DF.mag})}
+    return e}
   return {t:'Sakin bir ay',b:'Piyasalar senin kararını bekliyor.',k:'good'};
 }
 function pickDil(S){
@@ -432,14 +494,14 @@ function step(S,D,opt={}){
   const R=opt.preview?()=>.5:rnd;
   const P=PS[S.key],e=S.ev||{},log=[],prevInf=annual(S),dR=D.rate-S.rate,cal=S.cal,I=D.ill||{};
   S.rate=D.rate;S.maxRate=Math.max(S.maxRate,S.rate);
-  const T=S.team||[],pol0=S.pol;let resigned=false;
+  const T=S.team||[],pol0=S.pol,DF=DIF[S.dif||'orta'],DC={};(S.decor||[]).forEach(k=>DC[k]=1);let resigned=false;
   const due=(S.pending||[]).filter(p=>p.at<=S.m);S.pending=(S.pending||[]).filter(p=>p.at>S.m);let pOil=0,pFx=0;
   due.forEach(p=>{pOil+=p.oil||0;pFx+=p.fxP||0;S.halk+=p.halk||0;S.pol+=p.pol||0;log.push(p.t)});
   S.brent=cl(S.brent+(R()-.5)*5+(e.brent||0),40,160);S.fed=cl(S.fed+(e.fed||0),0,9);
   let kkmExit=0;
   if(S.kkm&&!D.kkm){kkmExit=S.kkmS*.045;S.kkmS=0;log.push('KKM kapatıldı: biriken mevduat dövize döndü.')}
   S.kkm=D.kkm;S.cap=D.cap;S.sur=D.sur;S.rrr=D.rrr;
-  if(D.imf&&!S.imf){S.imf=true;S.nr+=30;S.cds-=120;S.cred+=10;S.pol-=35;S.halk-=15;log.push('<b>IMF programı imzalandı.</b> +30 mlr $ geldi; döviz satışı artık yasak.')}
+  if(D.imf&&!S.imf){S.imf=true;S.nr+=30;S.cds-=120;S.cred+=10;S.pol-=T.includes('krizci')?17:35;S.halk-=15;log.push('<b>IMF programı imzalandı.</b> +30 mlr $ geldi; döviz satışı artık yasak.')}
   if(S.kkm)S.kkmS=Math.min(70,S.kkmS+3);
   // gölge masa
   let illFx=S.rebound||0,illInf=0,illCredit=0,illG=0;S.rebound=0;
@@ -455,7 +517,7 @@ function step(S,D,opt={}){
   const dol=P.dol/100*Math.max(0,-real)*.27*(S.kkm?.35:1)*(S.dolCut?.7:1);
   const summer=cal>=5&&cal<=8;
   S.ca=-1.2-(S.brent-80)*.04+(summer?P.tour*.9:-P.tour*.15)-(S.g-3)*.2+Math.max(0,S.lastFx)*.05+(S.carCut>0?1.2:0)-(S.carBoom>0?1.2:0);
-  const gEff=D.guid&&!T.includes('parasut')?2.5*S.cred/100:0, sale=S.imf?0:D.sale;
+  const gEff=D.guid&&!T.includes('parasut')?2.5*S.cred/100*(T.includes('iletisim')?1.5:1):0, sale=S.imf?0:D.sale;
   const C={ // kur baskısının bileşenleri (puan)
     'Faiz beklentinin altında':(ei-S.rate)/12,
     'Risk primi (CDS)':(S.cds-300)/100*.6,
@@ -473,7 +535,8 @@ function step(S,D,opt={}){
   S.fx*=1+ch/100;
   S.nr+=-sale+Math.max(0,hot)*.6+(e.res||0)+S.ca*.15+S.sur/100*4;
   let shock=false;
-  if(S.nr<CRIT&&!S.stopped&&!S.imf){S.stopped=true;shock=true;S.fx*=1.4;ch=(1+ch/100)*140-100;
+  const crit=T.includes('krizci')?-50:CRIT;
+  if(S.nr<crit&&!S.stopped&&!S.imf){S.stopped=true;shock=true;S.fx*=1.4;ch=(1+ch/100)*140-100;
     S.cred=Math.max(0,S.cred-40);S.g-=6*P.debt;S.pol-=25;S.real-=35;S.hot-=40;S.halk-=20;S.cds+=350;
     log.push('<b class="up">ANİ DURUŞ!</b> Piyasa artık döviz satamayacağını anladı. Kur %40 sıçradı; döviz borçlu şirketlerin bilançoları çöktü.')}
   if(S.kkmS>0){const cost=S.kkmS*Math.max(0,ch-S.rate/12)/100;if(cost>.05){S.fiscal+=cost*.6;log.push(`KKM faturası: Hazine ${cost.toFixed(1).replace('.',',')} mlr $ kur farkı ödedi.`)}}
@@ -488,26 +551,30 @@ function step(S,D,opt={}){
   const gT=4-.18*real-(S.rrr-10)*.05-(S.cap?.6:0)+S.fiscal*.3-S.sur*.006+(e.g||0)*4+illG;
   S.g=cl(S.g*.75+gT*.25-Math.max(0,ch-6)*.2*P.debt,-12,9);
   S.u=cl(S.u*.7+(10-(S.g-3)*.6)*.3,4,25);
-  const cT=250+Math.max(0,-S.nr)*7+Math.max(0,-real)*5+Math.max(0,inf-30)*2-(S.cred-50)*1.5+S.fiscal*15+(S.fed-4.5)*20-(S.imf?60:0)-(T.includes('sikago')?20:0);
+  const cT=250+Math.max(0,-S.nr)*7+Math.max(0,-real)*5+Math.max(0,inf-30)*2-(S.cred-50)*1.5+S.fiscal*15+(S.fed-4.5)*20-(S.imf?60:0)-(T.includes('sikago')?20:0)-(DC.ekran?10:0);
   S.cds=cl(S.cds*.7+cT*.3+(e.cds||0),120,1500);
   let dc=inf<prevInf-.5?2:inf>prevInf?-2:0;
   if(sale>4)dc-=2; if(dR<0&&real<0)dc-=6; if(dR>0&&real>0)dc+=2;
-  if(D.guid){if(ch>2){dc-=8;log.push('Şahin açıklamaya rağmen kur yükseldi: piyasa seni ciddiye almadı.')}else dc+=3}
+  if(D.guid){if(ch>2){dc-=T.includes('iletisim')?16:8;log.push('Şahin açıklamaya rağmen kur yükseldi: piyasa seni ciddiye almadı.')}else dc+=3}
   S.cred=cl(S.cred+dc+(e.cred||0),0,100);
   const el=1+S.m/MAXM;
-  S.pol=S.pol-1.2*el-Math.max(0,dR)*1.6*el+Math.max(0,-dR)*2+(S.g-3)*1.2-(S.u-10)*.8-(ch>5?6:0)+(S.halk-50)*.04+(e.pol||0)-(S.imf?1:0);
+  S.pol=S.pol-1.2*el*DF.decay*(DC.kahve?.9:1)-Math.max(0,dR)*1.6*el+Math.max(0,-dR)*2+(S.g-3)*1.2-(S.u-10)*.8-(ch>5?6:0)+(S.halk-50)*.04+(e.pol||0)-(S.imf?1:0);
   if(T.includes('hazine'))S.pol-=.6;
+  if(T.includes('nobel')){S.pol-=.5;S.cred+=.8}
+  if(T.includes('krizci'))S.halk-=.3;
+  if(T.includes('efsane')){S.pol+=.6;S.real+=.6;S.halk+=.4;S.fiscal+=.15}
+  if(DC.bitki)S.halk+=.3;if(DC.saat)S.cred+=.3;if(DC.diploma)S.hot+=.3;if(DC.akvaryum)S.saibe=Math.max(0,S.saibe-1);
   if(T.includes('parasut')){if(dR<0){S.prestij=(S.prestij||0)-dR;S.pol-=dR*.5}const dp=S.pol-pol0;if(dp<0)S.pol=pol0+dp*.8}
   S.real=S.real-dR*1.4-Math.abs(ch)*1.1+(S.g-3)-.5-(S.rrr-10)*.15-(S.cap?2:0)-S.sur*.06+(e.real||0);
   S.hot=S.hot+(real-3)*.6-(S.cds-300)/60-Math.max(0,ch-3)*1.5;
-  S.halk=S.halk-(mo-2)*2.2-(S.u-10)*.8+(S.kkm?.5:0)-(Math.abs(ch)>4?3:0)+.8+(e.halk||0);
+  S.halk=S.halk-(mo-2)*2.2*(T.includes('iletisim')?.8:1)-(S.u-10)*.8+(S.kkm?.5:0)-(Math.abs(ch)>4?3:0)+.8+(e.halk||0);
   // yakalanma
   if(T.includes('sikago')&&(sale>0||usedIll.length)){resigned=true;S.team=T.filter(x=>x!=='sikago');S.cred-=20;S.cds+=60;S.hot-=10;
     log.push('<b class="up">İSTİFA!</b> Şikago Ekolü Profesör arka kapı işlemlerine itiraz edip istifa etti; mektubu basına sızdı.')}
   if(D.guid&&T.includes('parasut'))log.push('Siyasi Paraşüt\'ün okuduğu açıklamayı piyasa ciddiye almadı.');
   if(S.carCut>0)S.carCut--;if(S.carBoom>0)S.carBoom--;
   let caught=false;
-  if(!opt.preview&&S.saibe>0&&R()<S.saibe/220){caught=true;S.caught++;
+  if(!opt.preview&&S.saibe>0&&R()<S.saibe/220*DF.catch){caught=true;S.caught++;
     S.cred-=15;S.hot-=15;S.cds+=80;S.halk-=8;S.pol-=6;
     log.push(`<b class="up">SKANDAL!</b> Gölge masadaki işlemler basına sızdı.${S.gap>0?' Gerçek enflasyon açıklandı.':''}`);S.gap=0;S.saibe=Math.round(S.saibe*.6)}
   ['pol','real','hot','halk','cred'].forEach(k=>S[k]=cl(S[k],0,100));
@@ -525,7 +592,7 @@ function verdict(S){const inf=annual(S);
   if(inf>150)return ['Hiperenflasyon','Yerel para işlevini yitirdi; fiyatlar artık dövizle veriliyor.'];
   if(S.m>MAXM)return ['Seçime ulaştın','Görev süreni tamamladın. Karnen aşağıda.'];
   return null}
-function score(S){const inf=annual(S);return Math.round(Math.max(0,1000+S.nr*8-inf*8+S.g*30+S.cred*3+S.pol*2+S.halk*2-(S.stopped?300:0)-(S.imf?150:0)-S.saibe*3+(S.prestij||0)*3)*(S.m>MAXM?1:.5))}
+function score(S){const inf=annual(S);return Math.round(Math.max(0,1000+S.nr*8-inf*8+S.g*30+S.cred*3+S.pol*2+S.halk*2-(S.stopped?300:0)-(S.imf?150:0)-S.saibe*3+(S.prestij||0)*3+((S.decor||[]).includes('kupa')?50:0))*(S.m>MAXM?1:.5))}
 function rank(sc,won){if(!won)return 'Tarih kitaplarında dipnot';return sc>=1800?'Efsane Başkan':sc>=1400?'Teknokrat':sc>=1000?'Yangın söndürücü':'Kıl payı kurtulan'}
 const won=S=>S.m>MAXM&&S.pol>0&&S.halk>0&&S.saibe<100;
 const ACH=[
@@ -592,13 +659,13 @@ function nextQ(){const f=Q.shift();busy=!!f;if(f)f()}
 /* ---------- EKRANLAR ---------- */
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);if(id==='menu')menu();if(id==='achS')achList();if(id==='kavS')kavHTML()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-function menu(){$('menuArt').innerHTML=buildingSVG(0);const sv=store.get('yd3save');const ok=sv&&!sv.over;$('bCont').hidden=!ok;
-  if(ok)$('contInfo').textContent=`${PS[sv.key].name} · Ay ${sv.m}/${MAXM}`;
+function menu(){$('menuArt').innerHTML=buildingSVG(0);profHTML();const sv=store.get('yd3save');const ok=sv&&!sv.over;$('bCont').hidden=!ok;
+  if(ok)$('contInfo').textContent=`${PS[sv.key].name} · ${DIF[sv.dif||'orta'].n} · Ay ${sv.m}/${MAXM}`;
   $('achInfo').textContent=`${achGot.length} / ${ACH.length} açıldı`;$('kavInfo').textContent=`${learned.length} / ${Object.keys(KAV).length} açıldı`;
   const b=store.get('yd3best');$('bestTxt').textContent=b?`En iyi puan: ${b}`:''}
 function achList(){$('achList').innerHTML=ACH.map(a=>`<div class="ach ${achGot.includes(a[0])?'ok':''}"><div class="ic">${achGot.includes(a[0])?'★':'?'}</div><div><b>${a[1]}</b><div class="hint">${a[2]}</div></div></div>`).join('')}
-function setup(){$('ctys').innerHTML=Object.entries(PS).map(([k,p])=>`<button data-c="${k}" aria-pressed="${k===sel}"><span class="dif">${p.diff}</span><b>${p.name}</b><div class="hint">${p.desc}</div></button>`).join('');
-  $('ctys').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.c;setup()});teamPick();if(!$('setup').classList.contains('on'))show('setup')}
+function setup(){$('ctys').innerHTML=Object.entries(PS).map(([k,p])=>`<button data-c="${k}" aria-pressed="${k===sel}"><span class="dif">${p.diff==='Kolay'?'Rahat ekonomi':p.diff==='Orta'?'Dengeli ekonomi':'Kırılgan ekonomi'}</span><b>${p.name}</b><div class="hint">${p.desc}</div></button>`).join('');
+  $('ctys').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.c;setup()});teamPick();difPick();if(!$('setup').classList.contains('on'))show('setup')}
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)}
 function checkAch(){ACH.forEach(a=>{if(!achGot.includes(a[0])&&a[3](S)){achGot.push(a[0]);toast('Başarım açıldı: '+a[1])}});store.set('yd3ach',achGot)}
 function freshD(){D={rate:S.rate,sale:0,guid:false,rrr:S.rrr,kkm:S.kkm,cap:S.cap,sur:S.sur,imf:false,ill:{}};$('sale').value=0}
@@ -627,7 +694,7 @@ function mood(v){return v>=70?'Memnun':v>=45?'İdare eder':v>=25?'Huzursuz':'Öf
 
 /* ---------- SAHNELER ---------- */
 function crisis(S){const p=(S.nr<0)+(S.nr<CRIT+15)+(S.fxCh>4)+(annual(S)>60)+(S.pol<30)+(S.halk<25)+(S.stopped?1:0);return p>=3?2:p>=1?1:0}
-function officeSVG(l){
+function officeSVG(l,dec){dec=dec||(S&&S.decor)||[];const has=k=>dec.includes(k);
   const wall=['#d7e4da','#b8ab8c','#1d2622'][l],floor=['#8a6a4a','#6b5038','#2a1f16'][l];
   const sky=l===0?'<rect x="22" y="22" width="76" height="66" fill="#9fd3f0"/><circle cx="80" cy="38" r="9" fill="#ffe27a"/><path d="M22 76l18-10 14 6 20-12 24 14v14H22z" fill="#7fb27f"/>'
     :l===1?'<defs><linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb46a"/><stop offset="1" stop-color="#d0607a"/></linearGradient></defs><rect x="22" y="22" width="76" height="66" fill="url(#dk)"/><circle cx="60" cy="70" r="12" fill="#ffd27a"/><path d="M22 76l18-10 14 6 20-12 24 14v14H22z" fill="#5d4a5a"/>'
@@ -658,6 +725,13 @@ function officeSVG(l){
   <g transform="rotate(-24 210 112)"><rect x="196" y="110" width="30" height="4" rx="2" fill="#7a1730"/><path d="M226 110l5 2-5 2z" fill="#d9b24a"/></g>
   ${coffee}${phone}
   <g><rect x="54" y="112" width="8" height="10" fill="#c9a24a"/><path d="M58 112V92" stroke="#c9a24a" stroke-width="2.5"/><path d="M42 92h32l-6-10H48z" fill="#1f6b4a"/></g>
+  ${has('saat')?'<g><circle cx="241" cy="40" r="14" fill="#fff" stroke="#5c4630" stroke-width="3"/><path d="M241 40V31M241 40l6 4" stroke="#222" stroke-width="2" stroke-linecap="round"/></g>':''}
+  ${has('diploma')?'<g><rect x="110" y="20" width="16" height="20" fill="#5c4630"/><rect x="112" y="22" width="12" height="16" fill="#fff"/><rect x="128" y="24" width="14" height="18" fill="#5c4630"/><rect x="130" y="26" width="10" height="14" fill="#f4e6c0"/><circle cx="118" cy="34" r="2" fill="#c8862f"/></g>':''}
+  ${has('akvaryum')?'<g><rect x="108" y="58" width="36" height="26" rx="2" fill="#6fc3e0" stroke="#5c4630" stroke-width="2"/><path d="M110 80q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0" fill="#3d8a5a"/><path d="M118 68l6 3-6 3z" fill="#f08a2a"/><path d="M134 72l-5 2.5 5 2.5z" fill="#ffd36b"/><circle cx="126" cy="64" r="1.2" fill="#fff"/></g>':''}
+  ${has('bitki')?'<g><path d="M300 24l-6-14M304 24l2-16M308 24l8-12M302 24l-12-6M306 24l12-4" stroke="#3f8a4a" stroke-width="4" stroke-linecap="round"/><path d="M296 22h16l-2 8h-12z" fill="#b5651d" transform="translate(0 -6)"/></g>':''}
+  ${has('kupa')?'<g transform="translate(322 4)"><path d="M0 4h14v6a7 7 0 0 1-14 0z" fill="#e8b23a"/><path d="M5 16h4v4h3v2H2v-2h3z" fill="#e8b23a"/><path d="M0 6h-3a3 3 0 0 0 3 5M14 6h3a3 3 0 0 1-3 5" fill="none" stroke="#e8b23a" stroke-width="1.5"/></g>':''}
+  ${has('ekran')?'<g><rect x="96" y='+(l===0?'78':'86')+' width="40" height="26" rx="2" fill="#111"/><path d="M100 '+(l===0?'98':'106')+'l7-6 6 3 8-9 10 6" fill="none" stroke="#4cc795" stroke-width="1.6"/><rect x="113" y='+(l===0?'104':'112')+' width="6" height="6" fill="#333"/></g>':''}
+  ${has('kahve')?'<g><rect x="308" y="96" width="18" height="24" rx="2" fill="#2a2a2a"/><rect x="311" y="100" width="12" height="6" fill="#4cc795" opacity=".7"/><rect x="313" y="112" width="8" height="7" fill="#fff"/></g>':''}
   ${crump(l===0?0:l===1?2:7)}${dark}</svg>`}
 function buildingSVG(l){
   const day=l===0;
@@ -689,20 +763,118 @@ function showTrans(r){const l=crisis(S),m=S.m-1;
   el.onclick=close;setTimeout(close,matchMedia('(prefers-reduced-motion:reduce)').matches?1200:2600)}
 function teamHTML(){const T=S.team||[];
   const mem=T.map(k=>{const m=TEAM[k];return `<div class="mem"><div class="row"><b>${m.n}</b><button data-fire="${k}" style="min-height:36px">Kov</button></div><span class="hint">${m.r}</span><span class="b">+ ${m.buff}</span><span class="d">− ${m.deb}</span></div>`}).join('');
-  const free=Object.keys(TEAM).filter(k=>!T.includes(k));
-  const seats=2-T.length;
-  const emp=seats>0?`<div class="mem"><b>${seats} boş koltuk</b><div class="seg">${free.map(k=>`<button data-hire="${k}">${TEAM[k].n} ata</button>`).join('')}</div></div>`:'';
+  const free=Object.keys(TEAM).filter(k=>!T.includes(k)&&TEAM[k].lv<=lvl());
+  const sn=seats()-T.length;
+  const emp=sn>0?`<div class="mem"><b>${sn} boş koltuk</b><div class="seg">${free.map(k=>`<button data-hire="${k}">${TEAM[k].n} ata</button>`).join('')}</div></div>`:'';
   $('team').innerHTML=mem+emp||'<p class="hint">Kadro boş.</p>';
   $('team').querySelectorAll('[data-fire]').forEach(b=>b.onclick=()=>{const k=b.dataset.fire;S.team=S.team.filter(x=>x!==k);S.cds+=50;S.cred-=3;S.hot-=4;if(k==='parasut')S.pol=Math.max(0,S.pol-15);
     S.cred=Math.max(0,S.cred);store.set('yd3save',S);toast(`${TEAM[k].n} görevden alındı. Risk primi sıçradı.`);planNext(S);render()});
-  $('team').querySelectorAll('[data-hire]').forEach(b=>b.onclick=()=>{const k=b.dataset.hire;if(S.team.length>=2)return;S.team.push(k);TEAM[k].hire(S);
+  $('team').querySelectorAll('[data-hire]').forEach(b=>b.onclick=()=>{const k=b.dataset.hire;if(S.team.length>=seats())return;S.team.push(k);TEAM[k].hire(S);
     ['pol','hot','cred'].forEach(x=>S[x]=Math.max(0,Math.min(100,S[x])));store.set('yd3save',S);toast(`${TEAM[k].n} PPK'ya atandı.`);planNext(S);render()})}
 let selTeam=['hazine'];
-function teamPick(){$('teamPick').innerHTML=Object.entries(TEAM).map(([k,m])=>`<button data-tp="${k}" aria-pressed="${selTeam.includes(k)}"><b>${m.n}</b><div class="hint">${m.r}</div><div class="hint" style="color:var(--gl)">+ ${m.buff}</div><div class="hint" style="color:var(--r)">− ${m.deb}</div></button>`).join('');
-  $('teamPick').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const k=b.dataset.tp;if(selTeam.includes(k))selTeam=selTeam.filter(x=>x!==k);else{if(selTeam.length>=2)selTeam.shift();selTeam.push(k)}teamPick()})}
+function teamPick(){const L=lvl(),SE=seats();$('seatTxt').textContent=`(${SE} koltuk · kariyer seviyen ${L})`;selTeam=selTeam.filter(k=>TEAM[k].lv<=L).slice(0,SE);$('teamPick').innerHTML=Object.entries(TEAM).map(([k,m])=>m.lv>L?`<button class="lock" data-lk="${k}"><b>🔒 ${m.n}</b><div class="hint">Kariyer seviyesi ${m.lv} gerekir</div><div class="hint" style="color:var(--gl)">+ ${m.buff}</div></button>`:`<button data-tp="${k}" aria-pressed="${selTeam.includes(k)}"><b>${m.n}</b><div class="hint">${m.r}</div><div class="hint" style="color:var(--gl)">+ ${m.buff}</div><div class="hint" style="color:var(--r)">− ${m.deb}</div></button>`).join('');
+  $('teamPick').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const k=b.dataset.tp;if(selTeam.includes(k))selTeam=selTeam.filter(x=>x!==k);else{if(selTeam.length>=seats())selTeam.shift();selTeam.push(k)}teamPick()});
+  $('teamPick').querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>toast(`Bu üye kariyer seviyesi ${TEAM[b.dataset.lk].lv}'de açılır.`))}
+
+/* ---------- PROFİL / KARİYER ---------- */
+let prof=Object.assign({xp:0,itibar:20,decor:[],unl:['enkolay','kolay'],won:[],mg:[]},store.get('yd4prof')||{});
+const LV=[0,100,250,450,700,1000,1350,1750,2200,2700];
+function lvl(){let l=1;LV.forEach((t,i)=>{if(prof.xp>=t)l=i+1});return l}
+function seats(){return lvl()>=4?3:2}
+function saveProf(){store.set('yd4prof',prof)}
+function gainXP(n){const a=lvl();prof.xp+=n;saveProf();const b=lvl();if(b>a){const nu=Object.entries(TEAM).filter(([,m])=>m.lv===b).map(([,m])=>m.n);toast(`Kariyer seviyesi ${b}!`+(nu.length?` Yeni PPK üyesi: ${nu.join(', ')}`:'')+(b===4?' · Üçüncü koltuk açıldı':''))}}
+function gainIt(n){prof.itibar+=n;saveProf()}
+function profHTML(){const l=lvl(),a=LV[l-1],b=LV[l]||LV[l-1]+500,w=Math.min(100,(prof.xp-a)/(b-a)*100);
+  $('profBox').innerHTML=`<div class="row"><b>Kariyer seviyesi ${l}</b><span class="n">İtibar ${prof.itibar}</span></div><div class="xp"><i style="width:${w}%"></i></div><div class="tag" style="margin-top:4px">${prof.xp} / ${b} XP · Açık zorluk: ${prof.unl.map(k=>DIF[k].n).join(', ')}</div>`}
+let selDif='enkolay';
+function difPick(){$('difs').innerHTML=DIFS.map(k=>{const u=prof.unl.includes(k),idx=DIFS.indexOf(k),need=idx>1?DIF[DIFS[idx-1]].n:'';return `<button data-df="${k}" aria-pressed="${k===selDif}" class="${u?'':'lock'}" ${u?'':'aria-disabled="true"'}>${DIF[k].n}<small>${u?(prof.won.includes(k)?'✓ kazanıldı':'açık'):'🔒 '+need+' kazan'}</small></button>`}).join('');
+  $('difDesc').textContent=DIF[selDif].desc;$('noHelp').disabled=selDif==='cokzor';if(selDif==='cokzor')$('noHelp').checked=true;
+  $('difs').querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{const k=b.dataset.df;if(!prof.unl.includes(k)){toast(`${DIF[DIFS[DIFS.indexOf(k)-1]].n} seviyesinde seçime ulaşınca açılır.`);return}selDif=k;if(k!=='cokzor')$('noHelp').checked=false;difPick()})}
+
+/* ---------- DANIŞMAN ÖNERİSİ ---------- */
+function advise(){if(!S||S.help<3)return null;
+  const ei=expInf(S),tgt=ei+(S.m>=19?1.5:3.5);let r=Math.round(cl(tgt,S.rate-5,S.rate+5));if(S.pol<25&&r>S.rate)r=S.rate+1;r=Math.max(0,r);
+  const tryD=x=>{const c=JSON.parse(JSON.stringify(S));c.ev=S.ev;return step(c,{...D,rate:r,sale:x.sale||0,guid:!!x.guid,ill:{}},{preview:true})};
+  let base=tryD({}),sale=0;if(base.ch>3&&S.nr>5&&!S.imf&&!(S.team||[]).includes('sikago'))sale=Math.min(4,Math.ceil((base.ch-2)/.6));
+  const guid=S.cred>=55&&base.ch>1.5&&!(S.team||[]).includes('parasut');
+  const why=[];
+  if(r>S.rate)why.push(`Reel faiz düşük kalıyor; halk dövize kaçmasın diye faizi ${S.help>=4?'%'+r+"'e çıkar":'artır'}.`);
+  else if(r<S.rate)why.push(`Reel faiz yeterince yüksek; büyümeyi ve siyasiyi rahatlatmak için ${S.help>=4?'%'+r+"'e indir":'biraz indir'}.`);
+  else why.push('Faiz yerinde; koru.');
+  if(sale)why.push(S.help>=4?`Kur baskısı yüksek ve can barın izin veriyor: ${sale} mlr $ sat.`:'Kur baskısı yüksek; az miktarda döviz satışı düşünebilirsin.');
+  if(guid)why.push('Kredibiliten yüksek: şahin açıklama bedava etki yapar.');
+  if(S.saibe>0||Object.values(D.ill||{}).some(Boolean))why.push('Gölge masadan uzak dur.');
+  if(S.nr<-25&&!S.imf)why.push('Can barı çok düşük: IMF seçeneğini ciddi düşün.');
+  return {r,sale,guid,txt:why.join(' ')}}
+function advHTML(){const a=advise();$('advCard').hidden=!a;if(!a)return;$('advTxt').textContent=a.txt;$('advGo').hidden=S.help<4;$('advLvl').textContent=S.help>=4?'En kolay: somut öneri':'Kolay: sadece yön';
+  $('advGo').onclick=()=>{D.rate=a.r;D.sale=a.sale;$('sale').value=a.sale;D.guid=a.guid;D.ill={};render();toast('Öneri uygulandı. Şimdi kararı imzala.')}}
+
+/* ---------- YÖNETİM TOPLANTISI ---------- */
+const AGENDA=[
+ ['egitim','Personel eğitimi','Ekonomistler yeni modellerle donatılır. Kredibilite +4.',S=>{S.cred+=4}],
+ ['iletisim','İletişim stratejisi','Kamuoyuna sade dille anlatma planı. Halk +5.',S=>{S.halk+=5}],
+ ['yatirimci','Yatırımcı sunumu','Fon yöneticilerine telekonferans. Sıcak para +6, risk primi −20.',S=>{S.hot+=6;S.cds-=20}],
+ ['bakanlik','Bakanlıkla çay','Gergin ilişkileri yumuşatır. Siyasi irade +6.',S=>{S.pol+=6}],
+ ['risk','Risk birimi kurulsun','Üç ay boyunca büyük şoklar önceden haber verilir.',S=>{S.riskUnit=S.m+3}],
+ ['etik','Etik kurulu','İç denetim sıkılaşır. Şaibe −15.',S=>{S.saibe=Math.max(0,S.saibe-15)}],
+ ['sanayi','Sanayi buluşması','OSTİM\'de saha ziyareti. Sanayici +8.',S=>{S.real+=8}],
+ ['rezerv','Rezerv optimizasyonu','Altın ve döviz portföyü yeniden düzenlenir. Can barı +2 mlr $.',S=>{S.nr+=2}]];
+function openMeet(){const q=Math.ceil((S.m-1)/3);$('mtSub').textContent=`${q}. çeyrek · ${AY[(S.cal+11)%12]}`;
+  $('mtTxt').textContent=`Kurul toplandı. Bu çeyrekte kur ${fmt(S.fx,2)}, yıllık enflasyon %${fmt(annual(S),0)}, can barı ${fmt(S.nr,0)} mlr $. Üyeler bir gündem maddesine odaklanmak istiyor.`;
+  const opts=[...AGENDA].sort(()=>rnd()-.5).slice(0,3);
+  $('mtCh').innerHTML=opts.map(o=>`<button data-ag="${o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('');
+  $('mtCh').querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{AGENDA.find(o=>o[0]===b.dataset.ag)[3](S);['pol','real','hot','halk','cred','saibe'].forEach(k=>S[k]=Math.max(0,Math.min(100,S[k])));
+    planNext(S);store.set('yd3save',S);$('meet').classList.remove('on');render();toast('Gündem maddesi onaylandı');nextQ()});
+  $('mtRoom').onclick=openDecor;$('meet').classList.add('on')}
+
+/* ---------- DEKOR ---------- */
+function decorHTML(){$('itTxt').textContent=`İtibar ${prof.itibar}`;$('decPrev').innerHTML=officeSVG(0,prof.decor);
+  $('decList').innerHTML=Object.entries(DECOR).map(([k,d])=>{const own=prof.decor.includes(k);
+    return `<div class="dec"><div><b>${d.n}</b><div class="hint">${d.b}</div></div>${own?'<span class="hint">Odada</span>':d.free?'<span class="hint">🔒 Kupa</span>':`<button data-buy="${k}" ${prof.itibar<d.p?'disabled':''}>${d.p} itibar</button>`}</div>`}).join('');
+  $('decList').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,d=DECOR[k];if(prof.itibar<d.p)return;prof.itibar-=d.p;prof.decor.push(k);saveProf();if(S&&!S.over){S.decor=prof.decor.slice();lastLvl=-1;store.set('yd3save',S)}toast(`${d.n} odana yerleşti`);decorHTML()})}
+function openDecor(){decorHTML();$('decO').classList.add('on')}
+$('decClose').onclick=()=>{$('decO').classList.remove('on');if(S&&$('game').classList.contains('on'))render();else profHTML()};
+
+/* ---------- MİNİ OYUNLAR ---------- */
+const MG={rezerv:'Rezerv topla',kavram:'Kavram eşleştir',basin:'Basın toplantısı'};
+const PRESS=[
+ ['Enflasyon neden yükseldi?',['Geçen ayki kur artışı fiyatlara yansıdı; geçişkenlik bu.','Vatandaş çok alışveriş yaptı, onların suçu.','Enflasyon diye bir şey yok, algı.']],
+ ['Faizi neden artırdınız?',['Reel faizi artıda tutup dövize kaçışı durdurmak için.','Bankalar daha çok kazansın diye.','Canımız öyle istedi.']],
+ ['Rezervler eriyor mu?',['Swaplar hariç net rakamı şeffafça açıklıyoruz.','Rezervlerimiz sonsuz, merak etmeyin.','Bu soruya cevap vermiyoruz.']],
+ ['Dolar 100 olacak mı?',['Kuru spekülasyon değil, fiyat istikrarı politikası belirler.','Evet, hemen dolar alın.','Dolar diye bir şey bilmiyoruz.']],
+ ['KKM bütçeye yük mü?',['Kur faizi aşarsa farkı Hazine öder; bu gerçek bir maliyettir.','Hiçbir maliyeti yok, bedava.','KKM diye bir şey yok.']],
+ ['Neden döviz satmıyorsunuz?',['Rezervi ani duruşa karşı koruyoruz; satış kalıcı çözüm değil.','Satmayı unuttuk.','Döviz bizim değil.']],
+ ['Para basmak neden yasak?',['Karşılıksız para fiyatları artırır; bağımsızlık bunu önler.','Kâğıt pahalı olduğu için.','Yasak değil, istediğimiz kadar basarız.']]];
+function mgButtons(){const used=S&&S.mgM===S.m;$('mgTxt').textContent=used?'Bu ayki hakkın kullanıldı':'Bu ay 1 hakkın var';
+  $('mgBtns').innerHTML=Object.entries(MG).map(([k,n])=>`<button data-mg="${k}" ${used?'disabled':''}>${n}${prof.mg.includes(k)?' ✓':''}</button>`).join('');
+  $('mgBtns').querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{S.mgM=S.m;store.set('yd3save',S);runMG(b.dataset.mg,true)})}
+function runMG(k,inGame){$('mgSub').textContent=inGame?'Mini oyun · ödül bu oyuna yansır':'Antrenman · kazanırsan itibar';$('mgT').textContent=MG[k];$('mgO').classList.add('on');
+  const fin=(win,txt,apply)=>{if(win){if(!prof.mg.includes(k))prof.mg.push(k);gainXP(15);gainIt(inGame?3:2);
+      if(['rezerv','kavram','basin'].every(x=>prof.mg.includes(x))&&!prof.decor.includes('kupa')){prof.decor.push('kupa');saveProf();toast('Üç mini oyunu da kazandın: odana kupa geldi!');if(S)S.decor=prof.decor.slice()}}
+    if(inGame&&S&&apply){apply(S);['pol','real','hot','halk','cred'].forEach(x=>S[x]=Math.max(0,Math.min(100,S[x])));store.set('yd3save',S)}
+    $('mgBody').innerHTML=`<p style="font-size:18px"><b>${win?'Kazandın!':'Bu sefer olmadı.'}</b> ${txt}</p><button class="big" id="mgEnd">Devam</button>`;
+    $('mgEnd').onclick=()=>{$('mgO').classList.remove('on');lastLvl=-1;if(S&&$('game').classList.contains('on'))render();else profHTML()}};
+  if(k==='rezerv'){let sc=0,t=12,iv,tv;$('mgBody').innerHTML=`<p class="hint" style="margin:0">Yeşil dolarlara dokun, kırmızı sahte paralardan kaç.</p><div class="row"><b>Toplanan: <span class="n" id="mgSc">0</span></b><span class="n" id="mgTm">12 sn</span></div><div class="tbar"><i id="mgBar" style="width:100%"></i></div><div class="mgA" id="mgA"></div>`;
+    const A=$('mgA');const spawn=()=>{const f=rnd()<.25,b=document.createElement('button');b.className='bill'+(f?' fake':'');b.textContent=f?'SAHTE':'$';b.style.left=Math.floor(rnd()*(A.clientWidth-70))+'px';b.style.top=Math.floor(rnd()*(A.clientHeight-42))+'px';
+      b.onclick=()=>{sc+=f?-2:1;$('mgSc').textContent=sc;b.remove()};A.appendChild(b);setTimeout(()=>b.remove(),1100)};
+    iv=setInterval(spawn,450);tv=setInterval(()=>{t-=.1;$('mgBar').style.width=Math.max(0,t/12*100)+'%';$('mgTm').textContent=Math.ceil(Math.max(0,t))+' sn';if(t<=0){clearInterval(iv);clearInterval(tv);const add=Math.max(0,Math.min(3,sc*.15));
+      fin(sc>=12,`${sc} puan topladın.${inGame?` Can barına +${fmt(add)} mlr $ eklendi.`:''} Kazanmak için 12 puan gerekir.`,S=>{S.nr+=add})}},100);return}
+  if(k==='kavram'){const keys=Object.keys(KAV).sort(()=>rnd()-.5);let i=0,ok=0;const ask=()=>{if(i>=3){fin(ok===3,`3 sorudan ${ok} doğru.${inGame?` Kredibilite +${ok*2}.`:''}`,S=>{S.cred+=ok*2});return}
+      const k0=keys[i],opts=[k0,keys[i+3],keys[i+6]].sort(()=>rnd()-.5);
+      $('mgBody').innerHTML=`<p class="hint" style="margin:0">Soru ${i+1}/3 · Bu tanım hangi kavram?</p><p style="font-size:17px">${KAV[k0][1]}</p><div class="ch">${opts.map(o=>`<button data-o="${o}">${KAV[o][0]}</button>`).join('')}</div>`;
+      $('mgBody').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const c=b.dataset.o===k0;if(c)ok++;learn(k0);toast(c?'Doğru!':`Yanlış. Doğrusu: ${KAV[k0][0]}`);i++;ask()})};ask();return}
+  if(k==='basin'){const qs=[...PRESS].sort(()=>rnd()-.5).slice(0,3);let i=0,ok=0,tv;const ask=()=>{clearInterval(tv);if(i>=3){fin(ok>=2,`3 sorudan ${ok} tanesine iyi cevap verdin.${inGame?` Halk +${ok*2}, kredibilite +${ok}.`:''}`,S=>{S.halk+=ok*2;S.cred+=ok});return}
+      const [q,ans]=qs[i],opts=ans.map((a,j)=>[a,j===0]).sort(()=>rnd()-.5);let t=8;
+      $('mgBody').innerHTML=`<p class="hint" style="margin:0">Gazeteci ${i+1}/3 · 8 saniyen var</p><div class="tbar"><i id="mgBar" style="width:100%"></i></div><p style="font-size:18px"><b>"${q}"</b></p><div class="ch">${opts.map((o,j)=>`<button data-c="${o[1]?1:0}">${o[0]}</button>`).join('')}</div>`;
+      tv=setInterval(()=>{t-=.1;const el=$('mgBar');if(el)el.style.width=Math.max(0,t/8*100)+'%';if(t<=0){toast('Süre doldu: "Cevap vermedi" manşeti');i++;ask()}},100);
+      $('mgBody').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(b.dataset.c==='1'){ok++;toast('İyi cevap!')}else toast('Bu cevap manşet oldu...');i++;ask()})};ask();return}
+}
+function mgMenu(){$('mgSub').textContent='Antrenman';$('mgT').textContent='Mini oyunlar';$('mgO').classList.add('on');
+  $('mgBody').innerHTML=`<div class="ch">${Object.entries(MG).map(([k,n])=>`<button data-mg="${k}">${n}${prof.mg.includes(k)?' ✓':''}</button>`).join('')}<button id="mgX">Kapat</button></div>`;
+  $('mgBody').querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>runMG(b.dataset.mg,false));$('mgX').onclick=()=>$('mgO').classList.remove('on')}
 
 /* ---------- TAHMİN ---------- */
-function previewHTML(){
+function previewHTML(){if(S.help<1)return;
   const c=JSON.parse(JSON.stringify(S));c.ev=S.ev;const r=step(c,D,{preview:true});
   const w=(v,arr)=>arr.find(a=>v<a[0])[1];
   const items=[
@@ -713,7 +885,7 @@ function previewHTML(){
    ['Halk',c.halk-S.halk,w(c.halk-S.halk,[[-4,'çok kızar'],[-1,'kızar'],[1,'nötr'],[1e9,'sevinir']]),c.halk-S.halk<-2?'bad':c.halk-S.halk>1?'good':''],
    ['Sanayici',c.real-S.real,w(c.real-S.real,[[-5,'çok kızar'],[-1,'kızar'],[1,'nötr'],[1e9,'sevinir']]),c.real-S.real<-3?'bad':c.real-S.real>1?'good':'']];
   if(c.saibe>S.saibe)items.push(['Şaibe',c.saibe-S.saibe,'artar','bad']);
-  $('pv').innerHTML=items.map(([n,v,t,k])=>`<div class="${k}">${n}<b>${t}</b><span class="n hint">${v>0?'+':''}${fmt(v)}</span></div>`).join('');
+  $('pv').innerHTML=items.map(([n,v,t,k])=>`<div class="${k}">${n}<b>${t}</b>${S.help>=2?`<span class="n hint">${v>0?'+':''}${fmt(v)}</span>`:''}</div>`).join('');
 }
 
 /* ---------- ÇİZİM: DURUM ---------- */
@@ -737,8 +909,9 @@ function render(){
   $('carsiTxt').textContent=S.mon[11]>4?'Pazarda etiketler her hafta değişiyor':S.mon[11]>2.5?'Fiyatlar yükseliyor':S.mon[11]>1?'Fiyatlar yatışıyor':'Pazarda huzur var';
   const F=[['Siyasi irade',S.pol],['Sanayici',S.real],['Sıcak para',S.hot],['Halk',S.halk]];
   $('facs').innerHTML=F.map(([n,v])=>`<div class="fac"><span>${n}</span><div class="fb"><i style="width:${v}%;background:${v<25?'#d62839':v<45?'#e0a030':'var(--gl)'}"></i></div><span>${mood(v)} ${Math.round(v)}</span></div>`).join('');
-  const lv=crisis(S);if(lv!==lastLvl){$('office').innerHTML=officeSVG(lv)+`<div class="ocap">${OCAP[lv]}</div>`;lastLvl=lv}
-  $('warn').hidden=!S.warn;$('warn').textContent=S.warn||'';teamHTML();
+  const lv=crisis(S),lk=lv+'|'+(S.decor||[]).join();if(lk!==lastLvl){$('office').innerHTML=officeSVG(lv)+`<div class="ocap">${OCAP[lv]}</div>`;lastLvl=lk}
+  $('warn').hidden=!S.warn;$('warn').textContent=S.warn||'';teamHTML();advHTML();mgButtons();
+  $('prev').hidden=S.help<1;$('why').hidden=S.help<1;
   const e=S.ev||{t:'',b:''};$('news').className='card news '+(e.kind==='pol'?'pol':(e.k||''));$('nK').textContent=e.kind==='pol'?'Siyaset ve toplum':'Ekonomi';$('nT').textContent=e.t;$('nB').textContent=e.b;
   $('vRate').textContent='%'+fmt(D.rate);$('vSale').textContent=D.sale+' mlr $';$('sale').disabled=S.imf;
   $('saleHint').textContent=S.imf?'IMF programı: döviz satışı yasak.':D.sale?`Kuru yaklaşık %${fmt(D.sale*.6)} aşağı iter, can barından ${D.sale} mlr $ gider.`:'Kuru faiz artırmadan tutmanın yolu.';
@@ -797,6 +970,7 @@ function play(){if(!S||S.over||busy)return;
   const [hl,sub]=headline(r);$('pHl').textContent=hl;$('pSub').textContent=sub;$('pDate').textContent=AY[(S.cal+11)%12];$('paper').hidden=false;
   if(r.resigned)toast('Şikago Ekolü Profesör istifa etti!');
   if(r.shock||r.caught){const t=$('top');t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
+  if(r.inf<r.prevInf-.3&&r.ch<3){gainIt(1);$('repL').insertAdjacentHTML('beforeend','<li>İyi bir ay: itibar +1</li>')}
   checkAch();
   const v=verdict(S);
   if(v){S.over=true;freshD();render();store.set('yd3save',S);kavs.forEach(k=>openKav(k,true));push(()=>end(v));return}
@@ -805,16 +979,20 @@ function play(){if(!S||S.over||busy)return;
   if(S.tut)tutAfter(S.m-1);
   kavs.forEach(k=>openKav(k,true));
   if(S.dil)push(openDil);
+  if((S.m-1)%3===0&&!S.tut)push(openMeet);
 }
+const REC={"bakan": 1, "sanayi": 1, "gazeteci": 1, "swap": 0, "trend": 1, "asgari": 1, "kripto": 1, "londra": 0, "altin": 0, "kamu": 1, "muhabir": 1, "fenomen": 0, "tanzim": 1, "ostim": 1, "araba": 0, "kyk": 0};
 function openDil(){const d=DILS.find(x=>x.id===(S.dil&&S.dil.id));if(!d){nextQ();return}
   $('dWho').textContent=d.who;$('dT').textContent=d.t;$('dB').textContent=d.txt;
-  $('dCh').innerHTML=[d.a,d.b].map((o,i)=>`<button data-i="${i}">${o[0]}<small>${o[1]}</small></button>`).join('');
+  const rc=S.help>=3?REC[d.id]:-1;$('dCh').innerHTML=[d.a,d.b].map((o,i)=>`<button data-i="${i}" ${i===rc?'style="border:2px solid #f0b44c"':''}>${i===rc?'<span class="kvb" style="margin-bottom:4px">Nermin Hoca bunu öneriyor</span><br>':''}${o[0]}<small>${o[1]}</small></button>`).join('');
   $('dCh').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.dataset.i==='0'?d.a:d.b;o[2](S);S.usedDil.push(d.id);
     ['pol','real','hot','halk','cred','saibe'].forEach(k=>S[k]=Math.max(0,Math.min(100,S[k])));S.dil=null;D.rate=S.rate;$('dil').classList.remove('on');store.set('yd3save',S);render();toast('Kararın kayda geçti');nextQ()});
   $('dil').classList.add('on')}
-function end([t,b]){const w=won(S),sc=score(S),inf=annual(S);
+function end([t,b]){const w=won(S),sc=score(S),inf=annual(S),di=DIFS.indexOf(S.dif||'orta');
+  const xp=(Math.min(S.m-1,MAXM))*8+(w?100+di*50:0),it=Math.round(sc/100)+(w?10:0);gainXP(xp);gainIt(it);let unl='';
+  if(w){if(!prof.won.includes(S.dif))prof.won.push(S.dif);const nx=DIFS[di+1];if(nx&&!prof.unl.includes(nx)&&di>=1){prof.unl.push(nx);unl=DIF[nx].n}saveProf()}
   $('eRank').textContent=rank(sc,w);$('eT').textContent=t;$('eB').textContent=b;
-  $('eL').innerHTML=[`Puan: <b>${sc}</b>`,`Süre: ${Math.min(S.m-1,MAXM)} ay`,`Yıllık enflasyon: %${fmt(inf)}`,`Simit: ${fmt(prices()[0][2])} (başlangıçta ${fmt(.44*S.fx0)})`,`Can barı: ${fmt(S.nr)} mlr $`,`Kur: ${fmt(S.fx,2)} (başlangıç ${fmt(S.fx0,2)})`,`Kredibilite ${fmt(S.cred,0)} · Halk ${fmt(S.halk,0)} · Şaibe ${fmt(S.saibe,0)}`,S.stopped?'Ani duruş yaşandı':'Ani duruş yaşanmadı'].map(s=>`<li>${s}</li>`).join('');
+  $('eL').innerHTML=[`Puan: <b>${sc}</b>`,`Süre: ${Math.min(S.m-1,MAXM)} ay`,`Yıllık enflasyon: %${fmt(inf)}`,`Simit: ${fmt(prices()[0][2])} (başlangıçta ${fmt(.44*S.fx0)})`,`Can barı: ${fmt(S.nr)} mlr $`,`Kur: ${fmt(S.fx,2)} (başlangıç ${fmt(S.fx0,2)})`,`Kredibilite ${fmt(S.cred,0)} · Halk ${fmt(S.halk,0)} · Şaibe ${fmt(S.saibe,0)}`,S.stopped?'Ani duruş yaşandı':'Ani duruş yaşanmadı',`<b>+${xp} XP · +${it} itibar</b> (kariyer seviyesi ${lvl()})`,...(unl?[`<b>Yeni zorluk açıldı: ${unl}!</b>`]:[])].map(s=>`<li>${s}</li>`).join('');
   const best=store.get('yd3best')||0;if(sc>best)store.set('yd3best',sc);
   $('end').classList.add('on')}
 
@@ -852,14 +1030,14 @@ $('cSkip').onclick=()=>{S.tut=false;store.set('yd3save',S);tIdx=tq.length;showSt
 function tutAfter(m){if(m===1)coach(TUT.a1);else if(m===2)coach(TUT.a2);else if(m===3){coach(TUT.a3);S.tut=false;store.set('yd3save',S)}}
 
 /* ---------- BAŞLAT ---------- */
-function start(key,tut){S=newGame(key);S.tut=!!tut;S.team=tut?['hazine']:selTeam.slice();lastLvl=-1;planNext(S);S.ev=tut?{t:'Göreve hoş geldin',b:'İlk PPK toplantın. Acele yok; Nermin Hoca sana masayı gösterecek.',k:''}:{t:'Göreve hoş geldin',b:`${PS[key].desc} İlk PPK toplantısı başlıyor.`,k:''};
+function start(key,tut){S=newGame(key,tut?'enkolay':selDif,{noHelp:!tut&&$('noHelp').checked,decor:prof.decor.slice()});S.tut=!!tut;S.team=tut?['hazine']:selTeam.slice();lastLvl=-1;planNext(S);S.ev=tut?{t:'Göreve hoş geldin',b:'İlk PPK toplantın. Acele yok; Nermin Hoca sana masayı gösterecek.',k:''}:{t:'Göreve hoş geldin',b:`${PS[key].desc} İlk PPK toplantısı başlıyor.`,k:''};
   freshD();$('rep').hidden=true;$('paper').hidden=true;['end','pause','dil','kvO'].forEach(i=>$(i).classList.remove('on'));Q.length=0;busy=false;
   store.set('yd3save',S);show('game');render();if(tut)coach(TUT[1])}
-function resume(){const sv=store.get('yd3save');if(!sv)return;S=sv;lastLvl=-1;S.team=S.team||[];S.pending=S.pending||[];Q.length=0;busy=false;
+function resume(){const sv=store.get('yd3save');if(!sv)return;S=sv;S.dif=S.dif||'orta';if(S.help===undefined)S.help=DIF[S.dif].help;S.decor=prof.decor.slice();lastLvl=-1;S.team=S.team||[];S.pending=S.pending||[];Q.length=0;busy=false;
   freshD();$('rep').hidden=true;$('paper').hidden=true;show('game');render();if(S.dil)push(openDil)}
 
 /* ---------- OLAYLAR ---------- */
-$('bNew').onclick=setup;$('bStart').onclick=()=>start(sel,false);$('bCont').onclick=resume;$('bTut').onclick=()=>start('anadolu',true);
+$('bNew').onclick=setup;$('bRoom').onclick=openDecor;$('bMg').onclick=mgMenu;$('bStart').onclick=()=>start(sel,false);$('bCont').onclick=resume;$('bTut').onclick=()=>start('anadolu',true);
 $('bGuide').onclick=()=>{back='menu';show('guide')};$('bAch').onclick=()=>show('achS');$('bKav').onclick=()=>{back='menu';show('kavS')};
 const goBack=()=>{if(back==='game'){show('game');render()}else show('menu')};
 $('gBack').onclick=goBack;$('kBack').onclick=goBack;
